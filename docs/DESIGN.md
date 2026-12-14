@@ -538,6 +538,14 @@ a separate dimmed palette. The server's default zone glyph
 (`&=wl^`) therefore retains its black foreground and white background; symbols
 and per-character glyph customizations keep the colors the server supplies.
 The surrounding map surface retains its warm dark theme.
+
+The wilderness viewport centers the grid, independent of the player's glyph.
+Duris sends an odd number of columns. An even-width rectangle with eleven
+plain spaces at the start of every row carries terminal indentation. Only
+that prefix is discarded. The renderer measures the active MiniConsole font,
+fits an odd number of whole cells per axis and splits leftover pixels between
+the edges. Oversized grids clip around the center without wrapping. Zoom,
+font and viewport changes repaint the cached raw map locally.
 The map's zoom
 buttons affect its text size in this mode. In zone mode, buttons adjust room
 size from 8 to 24; the separate `mapper size` command accepts 8–20.

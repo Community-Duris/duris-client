@@ -189,11 +189,11 @@ T.steps({
  end},
  {name="resumed-wilderness",run=function()
   expandAlias("mapper on")
-  T.emit("Room.Map",{map="&+W@ RESUMED-WILDERNESS"})
+  T.emit("Room.Map",{map="&+W....@NEW."})
   expandAlias("ui set compactHeader on")
   expandAlias("ui set compactHeader off")
  end,verify=function()
-  T.check(T.lines(ArjMapper.ui.wildConsole.name):find("RESUMED-WILDERNESS",1,true),"resumed mapper accepts data and redraws with header")
+  T.check(T.lines(ArjMapper.ui.wildConsole.name):find("....@NEW.",1,true),"resumed mapper accepts data and redraws with header")
  end},
  {name="covered-zone-event",wait=.5,run=function()
   if not ArjUI.panels then return end

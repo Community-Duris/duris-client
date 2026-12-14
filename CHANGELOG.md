@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.20.1 - 2026-12-15
+
+- Keep the wilderness map centered in MAP across automatic updates, manual looks, sight changes, zoom and resizing. Oversized maps crop at the edges so the center stays visible.
+
 ## 2.20.0 - 2026-12-10
 
 - Click **ND / SBS** beside the zone name in MAP to choose **Auto**, **SBS**, or **New Duris** for zone maps. The choice is saved per profile and reloads the current zone without switching your game.
