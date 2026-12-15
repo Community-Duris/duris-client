@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.20.2 - 2026-12-16
+
+- Keep newly applied effects such as Medicus visible in crowded BUFFS and DEBUFFS lists. Scroll to see older effects and their full names. Slow Poison and Path of Frost now appear under BUFFS.
+
 ## 2.20.1 - 2026-12-15
 
 - Keep the wilderness map centered in MAP across automatic updates, manual looks, sight changes, zoom and resizing. Oversized maps crop at the edges so the center stays visible.
