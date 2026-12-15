@@ -1,5 +1,23 @@
 # Local Mudlet testing — GUI/server connection audit
 
+## PR #74 — wilderness centering — 2026-12-15
+
+Tested **2.20.1** in isolated Mudlet 5.1.2 profiles. The original review
+probe reproduced a lost early map, delayed setup hiding a visible map,
+retired terrain returning after zone travel, a numeric payload poisoning
+the cache and zoom repainting while paused.
+
+After the fixes, `map-center` passed at 1280×720, 1366×768, 1920×1080
+and 2732×1536 (2×). Manual and automatic grids matched. The measured
+center stayed within one logical pixel across range, zoom, font and panel
+changes. Reviewed checkpoints 01–14 and Errors at 1366×768 (723b941d).
+The early map stayed visible after the banner, reentry cleared stale terrain,
+a malformed update left the accepted grid intact, and resume applied the
+saved font without displaying the ignored payload.
+
+These checks use synthetic GMCP and virtual displays. Live gameplay,
+physical display scaling and Mudlet 4.19.1 remain unverified.
+
 ## Issue #59 — GAME OUTPUT return to live text — 2026-12-04
 
 Tested package **2.14.1** in disconnected profiles. With GAME OUTPUT split
