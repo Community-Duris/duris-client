@@ -468,6 +468,9 @@ end
 -- ============================================================
 
 function ArjMapper:showZoneMap()
+    if self.state.lastWildernessMap and self.ui.wildConsole then
+        self.ui.wildConsole:clear()
+    end
     self.state.lastWildernessMap=nil
     if not self.ui.zoneContainer and not self:setupUI() then return end
 

@@ -95,4 +95,12 @@ T.steps({
         T.check(not ArjMapper.ui.wildConsole.hidden, "startup timer preserves early map")
         centered("@")
     end},
+    {name="return-without-map", run=function()
+        T.emit("Room.Info",{num=101,name="Zone",exits={}})
+        T.emit("Room.Info",{num=0,zone=600,name="Return",exits={north=true}})
+        T.check(not T.lines(ArjMapper.ui.wildConsole.name):find("@",1,true),
+            "no previous terrain on return before Room.Map")
+        surface(8, 0, "@", "\n")
+        centered("@")
+    end},
 })
