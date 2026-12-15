@@ -530,6 +530,7 @@ function ArjUI:panelIsVisible(id)
 end
 
 function ArjUI:reconcilePanelViews()
+  if self.state and self.buffsBox and self.debuffsBox then self:renderAffects(true) end
   showTab(self.tabPanels, self.activeTab)
   showTab(self.roomViews, self.activeRoomTab)
   if self.activeTab=="gear" then showTab(self.gearViews, self.activeGearTab) end
@@ -2371,6 +2372,7 @@ function ArjUI:init()
   styleSafe(self.buffsHeader, self.styles.headerAffects)
   labelSet(self.buffsHeader, "✦ BUFFS")
   self.buffsBox = makeConsole(self.tankWrap, "ArjUI_BuffsBox", "3%", 52, "94%", "100%-52px", 8)
+  self.buffsBox:enableScrollBar()
 
   -- TARGET (with gap from tank) - Name as header, HP gauge, debuffs below
   -- Target: 45.5% to 73.7% (aligned with output window right edge)
@@ -2404,6 +2406,7 @@ function ArjUI:init()
   self.damageLabel:setOnEnter(function() self.damageLabel:setCursor("PointingHand") end)
   self.damageLabel:setOnLeave(function() self.damageLabel:setCursor("Arrow") end)
   self.debuffsBox = makeConsole(self.targetWrap, "ArjUI_DebuffsBox", "3%", 52, "94%", "100%-52px", 8)
+  self.debuffsBox:enableScrollBar()
 
   -- A reinstall keeps the connection and its entered character.
   local entered=self.initialDataRequested
@@ -4016,7 +4019,8 @@ end
 function ArjUI:onCharAffects()
   if self:atAccountMenu() then return end
   if not gmcp or not gmcp.Char or not gmcp.Char.Affects then return end
-  self.state.affects = gmcp.Char.Affects or {}
+  if type(gmcp.Char.Affects) ~= "table" then return end
+  self.state.affects = gmcp.Char.Affects
   self:renderAffects()
 end
 
@@ -5181,110 +5185,83 @@ function ArjUI:renderWho()
   end
 end
 
-function ArjUI:renderAffects()
-  -- Render buffs (positive affects) to buffsBox
-  self.buffsBox:clear()
-  -- Render debuffs (negative affects) to debuffsBox  
-  self.debuffsBox:clear()
-  
-  local affects = self.state.affects or {}
-  local buffs = {}
-  local debuffs = {}
-  
-  -- Known debuff patterns (negative effects)
-  local debuffPatterns = {
-    "blind", "poison", "curse", "disease", "plague", "slow", "weak", 
-    "fear", "stun", "paralyze", "silence", "confuse", "charm", "sleep",
-    "bleed", "burn", "frost", "shock", "drain", "doom", "hex", "jinx"
-  }
-  
-  local function isDebuff(name)
-    local lower = name:lower()
-    for _, pattern in ipairs(debuffPatterns) do
-      if lower:find(pattern) then return true end
-    end
-    return false
+-- Both servers send newest-first snapshots with a generic shield icon.
+-- Some beneficial spells contain the same words as harmful effects.
+local beneficialAffects = {["slow poison"]=true, ["path of frost"]=true}
+local debuffPatterns = {
+  "blind", "poison", "curse", "disease", "plague", "slow", "weak",
+  "fear", "stun", "paralyze", "silence", "confuse", "charm", "sleep",
+  "bleed", "burn", "frost", "shock", "drain", "doom", "hex", "jinx"
+}
+
+local function isDebuff(name)
+  local lower = name:lower()
+  if beneficialAffects[lower] then return false end
+  for _, pattern in ipairs(debuffPatterns) do
+    if lower:find(pattern, 1, true) then return true end
   end
-  
-  -- Process affects into buffs/debuffs
-  local function processAffect(name, duration)
-    if type(name) ~= "string" then return end
-    local entry = { name = name, duration = duration }
-    if isDebuff(name) then
-      table.insert(debuffs, entry)
-    else
-      table.insert(buffs, entry)
-    end
+  return false
+end
+
+local function affectColumns(box)
+  -- Leave space for the scrollbar and the final wrap cell.
+  return math.max(1, math.floor((box:get_width()-20) / calcFontSize(box.name))-1)
+end
+
+local function paintAffects(box, entries, columns, color)
+  box:clear()
+  if #entries == 0 then
+    box:cecho("<dim_gray>(none)")
+    return
   end
-  
+  -- Mudlet follows the bottom of a console. Keep the newest effects there,
+  -- with no trailing blank row, even when only one line fits.
+  local rows, row = {}, ""
+  for i=#entries,1,-1 do
+    local text = entries[i]
+    if row ~= "" and #row + 3 + #text > columns then
+      rows[#rows+1], row = row, ""
+    end
+    row = row == "" and text or row .. "   " .. text
+  end
+  rows[#rows+1] = row
+  box:setFgColor(unpack(color))
+  box:echo(table.concat(rows, "\n"))
+end
+
+function ArjUI:renderAffects(layoutOnly)
+  local left, right = affectColumns(self.buffsBox), affectColumns(self.debuffsBox)
+  if layoutOnly and self.buffColumns == left and self.debuffColumns == right then return end
+  self.buffColumns, self.debuffColumns = left, right
+  local buffs, debuffs = {}, {}
+  local function add(name, duration)
+    if type(name) ~= "string" or name == "" then return end
+    local list = isDebuff(name) and debuffs or buffs
+    local seconds = tonumber(duration)
+    if seconds and seconds >= 60 then
+      name = string.format("%s (%dm)", name, math.floor(seconds / 60))
+    end
+    list[#list+1] = name
+  end
+
+  local affects = self.state.affects
   if #affects > 0 then
     for _, aff in ipairs(affects) do
-      local name = aff.name or aff
-      local duration = aff.duration or aff.time or aff.remaining
-      processAffect(name, duration)
+      if type(aff) == "table" then
+        add(aff.name, aff.duration or aff.time or aff.remaining)
+      else
+        add(aff)
+      end
     end
   else
     for name, info in pairs(affects) do
-      local duration = type(info) == "table" and info.duration or (type(info) == "number" and info or nil)
-      processAffect(name, duration)
+      add(name, type(info) == "table" and info.duration or info)
     end
   end
-  
-  -- Render buffs in horizontal flow (columns)
-  -- Format: "name (Xm)" with proper spacing between items
-  local maxCols = 2    -- 2 columns with good spacing
-  local colWidth = 18  -- wider columns for readability
-  
-  if #buffs == 0 then
-    self.buffsBox:cecho("<dim_gray>(none)\n")
-  else
-    local col = 0
-    for _, buff in ipairs(buffs) do
-      local mins = buff.duration and tonumber(buff.duration) and math.floor(tonumber(buff.duration) / 60) or nil
-      local text
-      if mins and mins > 0 then
-        local name = buff.name:sub(1, 10)  -- truncate name to 10 chars
-        text = string.format("%s (%dm)", name, mins)
-      else
-        text = buff.name:sub(1, 14)
-      end
-      -- Pad to column width with space between columns
-      text = text .. string.rep(" ", math.max(1, colWidth - #text))
-      self.buffsBox:cecho(string.format("<medium_sea_green>%s", text))
-      col = col + 1
-      if col >= maxCols then
-        self.buffsBox:echo("\n")
-        col = 0
-      end
-    end
-    if col > 0 then self.buffsBox:echo("\n") end
-  end
-  
-  -- Render debuffs in horizontal flow (columns)
-  if #debuffs == 0 then
-    self.debuffsBox:cecho("<dim_gray>(none)\n")
-  else
-    local col = 0
-    for _, debuff in ipairs(debuffs) do
-      local mins = debuff.duration and tonumber(debuff.duration) and math.floor(tonumber(debuff.duration) / 60) or nil
-      local text
-      if mins and mins > 0 then
-        local name = debuff.name:sub(1, 10)  -- truncate name to 10 chars
-        text = string.format("%s (%dm)", name, mins)
-      else
-        text = debuff.name:sub(1, 14)
-      end
-      -- Pad to column width with space between columns
-      text = text .. string.rep(" ", math.max(1, colWidth - #text))
-      self.debuffsBox:cecho(string.format("<indian_red>%s", text))
-      col = col + 1
-      if col >= maxCols then
-        self.debuffsBox:echo("\n")
-        col = 0
-      end
-    end
-    if col > 0 then self.debuffsBox:echo("\n") end
-  end
+  labelSet(self.buffsHeader, "✦ BUFFS (" .. #buffs .. ")")
+  labelSet(self.debuffsHeader, "☠ DEBUFFS (" .. #debuffs .. ")")
+  paintAffects(self.buffsBox, buffs, left, {60,179,113})
+  paintAffects(self.debuffsBox, debuffs, right, {205,92,92})
 end
 
 function ArjUI:renderTime()

@@ -207,7 +207,11 @@ only when a skill roll passes, so the slot also starts from the chant line or a
 typed `cast '<spell>'` command.
 Tank and target displays split the space below the console. **BUFFS and
 DEBUFFS both describe the player's affects**, even though they sit below the
-tank and target respectively. DMG shows the current fight's damage total.
+tank and target respectively. Each header counts the entire list. Full names
+flow across the available width, with the first entries of each Char.Affects
+snapshot at the bottom where Mudlet follows new output. Scroll up for older
+effects. Both servers supply a generic shield icon, so classification uses
+name patterns with exceptions for Slow Poison and Path of Frost. DMG shows the current fight's damage total.
 
 ## Visual language
 
