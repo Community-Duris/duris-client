@@ -518,7 +518,8 @@ follows the selected game. An explicit source also works when the game host is
 unrecognized. Switching worlds or changing the map source clears the graph
 cache and retires outstanding downloads before the current zone reloads.
 While `mapper off` is active, the display stays frozen and a saved source
-change takes effect on `mapper on`. A response can fill the cache during a
+change takes effect on `mapper on`. Zoom controls ignore clicks during a pause.
+Resuming applies saved wilderness font changes to the last accepted map. A response can fill the cache during a
 pause and display when mapping resumes.
 When a map from another source lacks the current room, the panel displays
 that status in place of the map. The mapper builds a local room view around the

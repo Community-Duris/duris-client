@@ -109,4 +109,19 @@ T.steps({
     end, verify=function()
         T.check(centered("@")==automatic, "invalid data cannot poison the cached grid")
     end},
+    {name="pause-resume", run=function()
+        local name = ArjMapper.ui.wildConsole.name
+        local size = getFontSize(name)
+        expandAlias("mapper off")
+        ArjMapper:zoomIn()
+        T.check(centered("@")==automatic and getFontSize(name)==size, "paused zoom stays frozen")
+        ArjMapper:zoomOut()
+        expandAlias("ui font wilderness 10")
+        T.emit("Room.Map",{map="IGNORED"})
+        T.check(getFontSize(name)==size and T.lines(name)==automatic, "paused font and data deferred")
+        expandAlias("mapper on")
+    end, verify=function()
+        T.check(getFontSize(ArjMapper.ui.wildConsole.name)==10, "resume applies saved font")
+        centered("@")
+    end},
 })

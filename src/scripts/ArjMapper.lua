@@ -315,7 +315,7 @@ end
 -- ============================================================
 
 function ArjMapper:zoomIn()
-    if not self.state or not self.config then return end
+    if not self.state or not self.state.enabled or not self.config then return end
     
     -- Don't zoom zone map when in wilderness mode
     if self.state.inWilderness or self.state.lastDisplayMode == "wilderness" then
@@ -339,7 +339,7 @@ function ArjMapper:zoomIn()
 end
 
 function ArjMapper:zoomOut()
-    if not self.state or not self.config then return end
+    if not self.state or not self.state.enabled or not self.config then return end
     
     -- Don't zoom zone map when in wilderness mode
     if self.state.inWilderness or self.state.lastDisplayMode == "wilderness" then
@@ -1417,10 +1417,13 @@ function ArjMapper:setupAliases()
         local cmd = (matches[2] or ""):lower()
 
         if cmd == "on" then
-            local resumeZone = not ArjMapper.state.enabled and ArjMapper.state.lastDisplayMode == "zone"
+            local resuming = not ArjMapper.state.enabled
             ArjMapper.state.enabled = true
             ArjMapper:out("<green>[Mapper]<reset> Enabled\n")
-            if resumeZone then ArjMapper:reloadZone() end
+            if resuming then
+                ArjUI:applyPanelFont("WILDERNESS")
+                if ArjMapper.state.lastDisplayMode == "zone" then ArjMapper:reloadZone() end
+            end
 
         elseif cmd == "off" then
             ArjMapper.state.enabled = false

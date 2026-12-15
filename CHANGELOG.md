@@ -3,6 +3,7 @@
 ## 2.20.1 - 2026-12-15
 
 - Keep the wilderness map centered in MAP across automatic updates, manual looks, sight changes, zoom and resizing. Oversized maps crop at the edges so the center stays visible.
+- Keep early wilderness updates through startup, discard old terrain on zone entry and ignore malformed updates. Pausing the mapper freezes zoom and defers wilderness font changes until resume.
 
 ## 2.20.0 - 2026-12-10
 

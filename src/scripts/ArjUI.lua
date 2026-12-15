@@ -869,7 +869,7 @@ function ArjUI:applyPanelFont(name)
     self.timeSection:move(stacked and 0 or "51%","100%-"..(line+2).."px")
     self.timeSection:resize(stacked and "100%" or "49%",line+2)
     if ArjMapper then ArjMapper:refreshViewport() end
-  elseif name == "WILDERNESS" and ArjMapper and ArjMapper.ui.wildConsole then
+  elseif name == "WILDERNESS" and ArjMapper and ArjMapper.state.enabled and ArjMapper.ui.wildConsole then
     ArjMapper.ui.wildConsole:setFontSize(ArjMapper:wildernessFontSize())
     ArjMapper:refreshViewport()
   elseif name == "VITALS" then
