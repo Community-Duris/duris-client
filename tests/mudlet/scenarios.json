@@ -30,6 +30,7 @@
     "chat": "All channel routes, long messages, incoming/outgoing tells, private window and unread tab markers",
     "information": "Mouse-driven room, gear and spell tabs, who, quests and sorted ship contacts",
     "maps": "Zone/wilderness, zoom, cache, delayed/malformed/HTTP errors and reload recovery",
+    "map-center": "Wilderness center across look, sight, ship, clipping, zoom and custom glyphs",
     "map-colors": "All 16 profile ANSI colors against game output, zone/custom/road/player markers, foreground/background transitions, resets, movement/look and zoom",
     "controls": "Numpad input, aliases, auto-stand defaults and opt-out, menu click, timer cancellation and settings",
     "persistence": "Settings, custom commands and bid scores survive short writes and failed closes",
