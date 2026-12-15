@@ -85,4 +85,14 @@ T.steps({
         T.emit("Room.Map", {map="&+G\195\169.&+W*&+G.."})
         T.check(centered("*"):find("\195\169.",1,true), "single-cell UTF-8 terrain survives")
     end},
+    {name="startup", wait=.8, run=function()
+        ArjMapper:resetSession()
+        ArjMapper:init()
+        surface(3, 0, "@", "\n")
+        T.emit("Room.Info",{num=0,zone=600,name="Surface",exits={north=true}})
+        centered("@")
+    end, verify=function()
+        T.check(not ArjMapper.ui.wildConsole.hidden, "startup timer preserves early map")
+        centered("@")
+    end},
 })

@@ -1563,13 +1563,15 @@ end
 function ArjMapper:init()
     self:kill()
 
-    -- Delay banner and UI setup until ArjUI is ready
+    -- ArjUI builds mapWrap before this script runs. Install the console
+    -- before subscribing so an early Room.Map survives the delayed banner.
+    self.state.lastDisplayMode = nil
+    self:setupUI()
     self.initTimer = tempTimer(0.5, function()
         self.initTimer = nil
         ArjMapper:out("\n<green>══ ArjMapper v1.0 ══<reset>\n")
         ArjMapper:out("  <dim_gray>Type 'mapper' for help<reset>\n")
         ArjMapper:out("<green>════════════════════<reset>\n\n")
-        ArjMapper:setupUI()
     end)
 
     self:setupHandlers()
