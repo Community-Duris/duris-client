@@ -103,4 +103,10 @@ T.steps({
         surface(8, 0, "@", "\n")
         centered("@")
     end},
+    {name="invalid-payload", run=function()
+        T.emit("Room.Map",{map=42})
+        ArjMapper:refreshViewport()
+    end, verify=function()
+        T.check(centered("@")==automatic, "invalid data cannot poison the cached grid")
+    end},
 })

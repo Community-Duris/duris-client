@@ -403,7 +403,7 @@ end
 
 function ArjMapper:updateWildernessMap(mapData)
     local console = self.ui.wildConsole
-    if not console or not mapData or not mapData.map then return end
+    if not console or type(mapData) ~= "table" or type(mapData.map) ~= "string" then return end
 
     self.state.lastWildernessMap = {map=mapData.map}
     local rows = wildernessRows(self, mapData.map)
