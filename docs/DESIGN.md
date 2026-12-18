@@ -564,6 +564,8 @@ Move or use `look` to request a fresh map.
 
 ## State, persistence, and lifecycle
 
+On startup and late installation of Mudlet’s starter package, ArjUI asks an active Base UI to stand aside for `Arjinius Client`. This uses the optional package’s own `standAside` and uninstall lifecycle. It leaves already hidden docks and other games’ claims alone. Mudlet handles the delay for upgrades and restores the dock after removal. An explicit `baseui show` can restore it during play. The next profile load checks again. No layout reset or GMCP handler changes this preference.
+
 | Storage | Contents and lifetime |
 | --- | --- |
 | `arjui_layout_v2.json` | Dashboard modes, normal rectangles, locks, hidden/minimized flags and ROOM selection. Maximize is transient. |

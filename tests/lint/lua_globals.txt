@@ -2,6 +2,8 @@
 # tests/lint/test_lua_globals.py rejects any other global read. Add a name here
 # only when it is a real Mudlet/Lua API (check the Mudlet wiki), never a typo.
 Adjustable
+# Optional Mudlet starter package, guarded at runtime.
+BaseUI
 ArjAuto
 ArjMapper
 ArjUI
