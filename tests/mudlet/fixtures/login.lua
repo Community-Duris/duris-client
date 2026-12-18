@@ -1,4 +1,25 @@
 local T=DurisTest
+-- Simulate a starter package installed after ArjUI in the isolated profile.
+local previous = BaseUI
+local calls = 0
+BaseUI = {settings = {}, serverGuiRemoved = function() end, standAside = function(_, owner)
+  calls = calls + 1
+  BaseUI.settings.standingAside = owner
+end}
+raiseEvent("sysInstallPackage", "unrelated")
+T.check(calls == 0, "unrelated installs leave the starter UI alone")
+BaseUI.settings.hidden = true
+raiseEvent("sysInstallPackage", "mudlet-base-ui")
+T.check(calls == 0, "preserve a manually hidden starter UI")
+BaseUI.settings = {standingAside = "another GUI"}
+raiseEvent("sysInstallPackage", "mudlet-base-ui")
+T.check(calls == 0, "preserve another GUI's claim")
+BaseUI.settings = {}
+raiseEvent("sysInstallPackage", "mudlet-base-ui")
+raiseEvent("sysInstallPackage", "mudlet-base-ui")
+T.check(calls == 1 and BaseUI.settings.standingAside == "Arjinius Client",
+  "late starter UI yields once under the uninstall package name")
+BaseUI = previous
 T.async=true
 T.emit("Char.Status",{name="VisualTester"})
 T.emit("Char.Status",{name="VisualTester",level=26})

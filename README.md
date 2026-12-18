@@ -38,6 +38,8 @@ If your game is reachable and its map API is blocked, click **ND / SBS** in MAP 
 
 The package is named **Arjinius Client** inside Mudlet. For updates, download the `.mpackage` from the [latest release](https://github.com/LuminariMUD/duris-client/releases/latest), replace your installed copy through Package Manager, and reconnect. See [`CHANGELOG.md`](CHANGELOG.md) for what changed.
 
+**Extra HP and MP bars covering CHAT?** New Mudlet profiles can include a second interface called `mudlet-base-ui`. The client asks compatible versions to step aside automatically. If bars remain, type `baseui hide` in Mudlet. Keep GMCP enabled. Use `baseui show` to bring the starter dock back. Reset Layout only moves Duris panels.
+
 ## Features
 
 | At a glance | What the client provides |

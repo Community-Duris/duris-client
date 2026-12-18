@@ -7779,11 +7779,30 @@ end
 -- BOOT
 -- ============================================================
 
--- Auto-initialize on script load
+-- A manual install doesn't raise sysServerGuiInstalled. Use the same handoff
+-- as Mudlet's game installer, without broadcasting a synthetic install event.
+-- Base UI owns persistence and waits out package upgrades before restoring.
+local function yieldStarterDock()
+  local ui = BaseUI
+  if type(ui) ~= "table" or type(ui.settings) ~= "table" or ui.settings.hidden
+      or ui.settings.standingAside ~= nil or type(ui.standAside) ~= "function"
+      or type(ui.serverGuiRemoved) ~= "function" then return end
+  local ok = pcall(ui.standAside, nil, "Arjinius Client")
+  if not ok then
+    cecho("<yellow>[ArjUI] If extra bars cover CHAT, type baseui hide.\n")
+  end
+end
+
+-- Handle either script order on profile load and later Base UI installation.
+yieldStarterDock()
 ArjUI:init()
 ArjUI:setupCaptureTriggers()
 ArjUI:setupRouteAll()
 ArjUI:setupAliases()
+table.insert(ArjUI.eventHandlers, registerAnonymousEventHandler("sysLoadEvent", yieldStarterDock))
+table.insert(ArjUI.eventHandlers, registerAnonymousEventHandler("sysInstallPackage", function(_, name)
+  if name == "mudlet-base-ui" then yieldStarterDock() end
+end))
 table.insert(ArjUI.eventHandlers, registerAnonymousEventHandler("sysUninstallPackage", function(_, name)
   if name ~= "Arjinius Client" then return end
   if ArjAuto then ArjAuto:kill() end

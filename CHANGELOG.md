@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.20.3 - 2026-12-18
+
+- Prevent Mudlet’s starter HP and MP bars from covering CHAT on new profiles. Compatible starter docks return after uninstall unless already hidden.
+
 ## 2.20.2 - 2026-12-16
 
 - Keep newly applied effects such as Medicus visible in crowded BUFFS and DEBUFFS lists. Scroll to see older effects and their full names. Slow Poison and Path of Frost now appear under BUFFS.
