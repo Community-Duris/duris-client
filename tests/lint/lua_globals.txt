@@ -16,6 +16,7 @@ cecho2string
 clearWindow
 color_table
 copy
+createBuffer
 createMiniConsole
 decho
 deleteLine

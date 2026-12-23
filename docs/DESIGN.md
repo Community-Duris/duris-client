@@ -254,6 +254,29 @@ actions and GAME OUTPUT wraps only at its own width. The main window's last
 row waits until a later one follows, as it may still be receiving text. A
 0.25 s timer also mirrors completed rows when no server line or command
 follows them (a timer's echo, a disconnect notice).
+
+In wilderness rooms (`Room.Info.num == 0`), the mirror skips the newest
+command echo only when it matches the direction being sent. Long and short
+forms of the ten directions work for typed and keypad moves. Commands with
+arguments and game text still appear. This only affects GAME OUTPUT.
+
+Both games start a terminal terrain map with a line containing one space
+and indent each terrain row by eleven spaces. The router holds that separator
+in a Mudlet text buffer and checks the next row for the indent and at least
+five cells. A mismatch releases the separator immediately. For a map, the
+router copies the original formatted rows through the Telnet Go Ahead prompt
+into GAME OUTPUT in one Lua callback. This keeps the player marker from
+jumping as the exits, followers and prompt arrive separately. Room.Map can
+arrive before or after the text and continues to drive MAP independently.
+
+The buffer also receives intervening script output and handles both arrival
+orders for chat gagging. GAME OUTPUT applies its wrap width and timestamps
+when it displays the rows. The main window logs on arrival. A fixed 200 ms
+deadline and a 128-row limit bound the wait if the prompt is missing. Another
+map, zone entry, search, hiding the UI or a session change releases pending
+text. Real differences in sight range or room contents still change the
+number of rows in scrollback.
+
 `ui set timestamps on` shows Mudlet's per-line time column, which the main
 window's clock button cannot reach. The column takes 13 characters inside the
 console, so GAME OUTPUT wraps that much earlier while it is shown. Mudlet's

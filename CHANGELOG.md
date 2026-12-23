@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.20.4 - 2026-12-23
+
+- Keep the surface map steady in GAME OUTPUT while walking on Duris and New Duris. The map, room text, follower messages and prompt appear together. Direction echoes no longer add extra rows between wilderness maps. Mudlet still keeps them in its main window and log when command echo is enabled.
+
 ## 2.20.3 - 2026-12-18
 
 - Prevent Mudlet’s starter HP and MP bars from covering CHAT on new profiles. Compatible starter docks return after uninstall unless already hidden.
