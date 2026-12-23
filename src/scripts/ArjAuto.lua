@@ -302,7 +302,7 @@ function ArjAuto:setupCombatTriggers()
     ArjAuto.fleeStabArmed = false
     local back = opposite[matches[2]]
     if back and var("target") then
-      send(back, false)
+      ArjUI:sendSilent(back)
       send("backstab " .. var("target"), false)
     end
   end)
@@ -515,7 +515,7 @@ function ArjAuto:startTimer(name, interval, command, condition)
   interval = math.max(0.3, tonumber(interval) or 1)
   self.timers[name] = tempTimer(interval, function()
     if not ArjAuto.timers[name] then return end
-    if condition == nil or condition() then send(command, false) end
+    if condition == nil or condition() then ArjUI:sendSilent(command) end
   end, true)
   note(string.format("<cyan>[auto] %s timer on: '%s' every %gs", name, command, interval))
 end
@@ -904,7 +904,7 @@ function ArjAuto:setupAliases()
   addAlias("^lic (\\d+)$", function() send("look in " .. matches[2] .. ".corpse", false) end)
   addAlias("^dc (.+)$", function() send("drag corpse " .. matches[2], false) end)
   for k, d in pairs({ nlc = "north", slc = "south", elc = "east", wlc = "west" }) do
-    addAlias("^" .. k .. "$", function() send(d, false); send("get all corpse", false) end)
+    addAlias("^" .. k .. "$", function() ArjUI:sendSilent(d); send("get all corpse", false) end)
   end
 
   -- combat shortcuts
@@ -1095,7 +1095,7 @@ function ArjAuto:setupAliases()
     note("<cyan>[auto] Dock run needs a known, docked ship bridge.")
   end
   local function walkRoute(route)
-    for dir in route:gmatch(".") do send(dir,false) end
+    for dir in route:gmatch(".") do ArjUI:sendSilent(dir) end
   end
   addAlias("^qkcargo$", function()
     local route=dockRoute()

@@ -47,6 +47,7 @@ The package is named **Arjinius Client** inside Mudlet. For updates, download th
 | **A cohesive interface** | A dark fantasy frame, percentage-based layout, central game console, and Mudlet's native command line. |
 | **Character and quests** | HP, mana, movement, progress toward the next level, position, character identity, coins, and active bartender quest details. Non-mana classes show **MP n/a**. |
 | **Zone and wilderness maps** | Zone layouts from the Duris map API and wilderness maps from GMCP, with zoom controls, room tooltips, and a current-position marker. |
+| **Walking on the surface** | GAME OUTPUT shows the text map and room response together. Bare directions such as `e`, `southwest` and numpad moves leave no extra rows in wilderness output. Mudlet's main window and log retain commands according to your echo settings. |
 | **Room awareness** | Clickable exits, distinct closed/locked exit styles, MOBS and ITEMS tabs in ROOM, a separate PLAYERS panel, plus NPC annotations showing whom they are fighting. |
 | **Combat and groups** | Target health and position, a prompt-derived tank display, affects, a per-fight damage counter, group size/capacity, moves per member, the most hurt member highlighted, and dimmed **AWAY** markers for members outside your room. |
 | **Chat that stays organized** | **ALL / TELLS / NCHAT / ROOM / GUILD / GROUP**, with timestamps, individual tell windows, contact history for the current session, and alignment-colored nchat/jchat senders. |

@@ -25,6 +25,7 @@ ArjUI.tellContacts = {}  -- List of players we've had tells with
 -- ============================================================
 
 function ArjUI:kill()
+  self:flushSurfaceOutput()
   self:stopSounds()
   self:musicStop()
   if self.panelGesture then self:finishPanelGesture(self.panelGesture) end
@@ -154,6 +155,7 @@ end
 
 function ArjUI:setVisible(visible)
   if not self.main then return end
+  self:flushSurfaceOutput()
   self.hidden = not visible
   if visible then
     -- Text read in the main window while the UI was hidden stays there.
@@ -1182,6 +1184,7 @@ function ArjUI:resetCharacterState()
 end
 
 function ArjUI:endSession()
+  self:flushSurfaceOutput()
   if self.currentMenu then self:disposeWidget(self.currentMenu); self.currentMenu=nil end
   if self.addCmdPopup then self:disposeWidget(self.addCmdPopup); self.addCmdPopup=nil end
   self:invalidateOwnerItems()
@@ -1842,6 +1845,7 @@ function ArjUI:atAccountMenu()
 end
 
 function ArjUI:changeWorld()
+  self:flushSurfaceOutput()
   if self.panelGesture then self:finishPanelGesture(self.panelGesture) end
   for name,chat in pairs(self.privateChats) do
     local id="tell:"..name
@@ -3262,6 +3266,8 @@ end
 
 function ArjUI:showDebugReport()
   if not self.console then return end
+  self:mirrorMain()
+  self:flushSurfaceOutput()
   self.console:cecho("\n<gold>══ Arjinius Client diagnostics ══<reset>\n")
   for _, line in ipairs(self:debugReportLines()) do
     self.console:echo(line .. "\n")
@@ -3322,7 +3328,7 @@ function ArjUI:registerGMCPHandlers()
     -- time request while the automatic reply is missing or still in flight.
     self.timeQuerySilent = false
     -- Mudlet echoes the command to the main window just before this event.
-    self:mirrorMain()
+    self:mirrorMain(nil, command)
     self:watchSpellCommand(command)
     self:watchCastCommand(command)
     if self.timeQueryTimer and tostring(command):lower():match("^%s*time%s*$") then
@@ -3353,6 +3359,8 @@ function ArjUI:registerGMCPHandlers()
   table.insert(self.eventHandlers, h)
   h = registerAnonymousEventHandler("sysProtocolDisabled", function(_, protocol)
     if protocol=="GMCP" then
+      self:flushSurfaceOutput()
+      if self.state.roomNum == 0 then self.state.roomNum = nil end
       self:clearGMCPNegotiation(true)
       self:setSpellPreparation(nil)
       self.damage.gmcpAvailable,self.damage.source=false,nil
@@ -3613,7 +3621,7 @@ function ArjUI:onLoginDetected()
   if self.initialDataRequested then return end
   self.initialDataRequested = true
   if self.game and ArjAuto and not self.entryResumed then
-    for _,cmd in ipairs(ArjAuto.loginCommands or {}) do send(cmd,false) end
+    for _,cmd in ipairs(ArjAuto.loginCommands or {}) do self:sendSilent(cmd) end
   end
   self.entryResumed=nil
   -- Render after short delay to allow any pending GMCP data to arrive
@@ -3749,6 +3757,7 @@ function ArjUI:onRoomInfo()
   if self:atAccountMenu() then return end
   if not gmcp or not gmcp.Room or not gmcp.Room.Info then return end
   local r = gmcp.Room.Info
+  if tonumber(r.num) ~= 0 then self:flushSurfaceOutput() end
   local ship=self.state.ship
   if self.game=="newduris" and ship and not ship.shipKey and (ship.info or ship.contacts)
       and self.state.roomNum and r.num
@@ -5575,7 +5584,7 @@ end
 function ArjUI:note(text)
   -- An alias's own echoed command precedes its reply.
   self:mirrorMain()
-  if self.console then self.console:cecho(text .. "<reset>\n") else cecho(text .. "<reset>\n") end
+  if self.console then self:appendOutput(cecho, text .. "<reset>\n") else cecho(text .. "<reset>\n") end
 end
 
 -- ============================================================
@@ -7289,6 +7298,71 @@ end
 -- ROUTEALL TRIGGER & ALIASES
 -- ============================================================
 
+-- Both games prefix a terminal map with one space on its own line, then
+-- eleven spaces on each terrain row. Room.Map can precede or follow that
+-- text, and also arrives without it. Never paint a second copy from GMCP.
+local surfaceBuffer = "ArjUI_SurfaceOutput"
+local surfaceIndent = string.rep(" ", 11)
+
+local function inWilderness(ui)
+  -- Room.Info is independent of mapper visibility, pause and map source.
+  return ui.state.roomNum == 0 and not ui:atAccountMenu()
+end
+
+-- Copy one rich row at a time in the same Lua turn. The native window
+-- retains its live triggers, command echoes and logging throughout.
+function ArjUI:flushSurfaceOutput()
+  local batch = self.surfaceBatch
+  if not batch then return end
+  self.surfaceBatch = nil
+  if self.timers[batch.timer] then
+    killTimer(batch.timer)
+    self.timers[batch.timer] = nil
+  end
+  for row = 0, getLastLineNumber(surfaceBuffer)-1 do
+    moveCursor(surfaceBuffer, 0, row)
+    selectCurrentLine(surfaceBuffer)
+    copy(surfaceBuffer)
+    appendBuffer(self.console.name)
+  end
+  clearWindow(surfaceBuffer)
+end
+
+-- Buffered copies, script messages and blank rows share the same limit.
+function ArjUI:appendOutput(write, ...)
+  write(self.surfaceBatch and surfaceBuffer or self.console.name, ...)
+  if self.surfaceBatch and getLastLineNumber(surfaceBuffer) >= 128 then self:flushSurfaceOutput() end
+end
+
+function ArjUI:routeOutputLine(text, prompt)
+  if self.surfaceBatch and not self.surfaceBatch.confirmed then
+    -- The smallest map has radius two, hence at least five cells.
+    if text:sub(1, #surfaceIndent) == surfaceIndent and #text >= #surfaceIndent + 5 then
+      self.surfaceBatch.confirmed = true
+    else self:flushSurfaceOutput() end
+  end
+  if text == " " and not prompt and inWilderness(self) then
+    self:flushSurfaceOutput()
+    if not self.surfaceBufferReady then
+      createBuffer(surfaceBuffer)
+      -- Preserve rich lines intact until GAME OUTPUT applies its own wrap.
+      setWindowWrap(surfaceBuffer, 65536)
+      self.surfaceBufferReady = true
+    end
+    clearWindow(surfaceBuffer)
+    local batch = {}
+    self.surfaceBatch = batch
+    -- A missing GA, a disabled prompt or a burst of unrelated text must
+    -- never stall the feed. This deadline does not slide on each line.
+    batch.timer = self:after(.2, function()
+      if self.surfaceBatch == batch then self:flushSurfaceOutput() end
+    end)
+  end
+  selectCurrentLine()
+  copy()
+  self:appendOutput(appendBuffer)
+end
+
 function ArjUI:setupRouteAll()
   -- Kill existing routeall trigger if any
   if self.routeAllTriggerId then
@@ -7314,21 +7388,20 @@ function ArjUI:setupRouteAll()
   -- Pattern "^.*$" matches entire line (same as working manual trigger)
   self.routeAllTriggerId = tempRegexTrigger("^.*$", function()
     if ArjUI and ArjUI.console and not ArjUI.hidden then
-      local row = getLineNumber()
+      local row, prompt = getLineNumber(), isPrompt()
       -- Commands echoed before this line belong above it.
       ArjUI:mirrorMain(row)
       -- A capture trigger may already have gagged the line; chatGag drops a
       -- line whose Comm.Channel copy already reached the chat tabs.
       if getCurrentLine() == line then
         if not ArjUI:consumeChatGag(line) then
-          selectCurrentLine()
-          copy()
-          appendBuffer("ArjUI_Console")
+          ArjUI:routeOutputLine(line, prompt)
         end
         -- The line stays in the covered main window, so Mudlet's own logging
         -- records it; mirrorMain() skips its rows once Mudlet has wrapped it.
         ArjUI.mainPending = {row = row, text = line}
       end
+      if prompt then ArjUI:flushSurfaceOutput() end
     end
   end)
 end
@@ -7394,6 +7467,20 @@ function ArjUI:gagChatLine(channel, sender, text, full)
   if entry.text:match("^%s*$") then return end
   entry.headers = chatHeaders(entry.channel,sender,sender == "You" or
     (self.playerName and sender:lower() == self.playerName:lower()))
+  -- A text-first copy may still be waiting for the movement prompt. These
+  -- rows have not wrapped or acquired a scrollback/search position yet.
+  if self.surfaceBatch then
+    local staged = getLines(surfaceBuffer, 0, getLastLineNumber(surfaceBuffer)) or {}
+    for i = #staged, 1, -1 do
+      if chatLineMatches(staged[i],entry) then
+        moveCursor(surfaceBuffer, 0, i-1)
+        deleteLine(surfaceBuffer)
+        moveCursorEnd(surfaceBuffer)
+        self.chatGagged = (self.chatGagged or 0) + 1
+        return
+      end
+    end
+  end
   local name = self.console and self.console.name
   if name then
     local row = getLastLineNumber(name)
@@ -7452,6 +7539,7 @@ ArjUI.findMarker = "⌕ "
 function ArjUI:findInOutput(text)
   if not self.console then return end
   self:mirrorMain()
+  self:flushSurfaceOutput()
   local needle = (text or ""):lower()
   local name = self.console.name
   local last = getLastLineNumber(name)
@@ -7560,6 +7648,7 @@ end
 -- A new query starts from the bottom, like Mudlet's search box.
 function ArjUI:searchOutput(direction, query)
   if not self.console then return end
+  self:flushSurfaceOutput()
   local search = self.outputSearch
   if query ~= nil then
     query = query:gsub("^%s+", ""):gsub("%s+$", "")
@@ -7657,7 +7746,23 @@ local function continues(row)
   return type(stamp) == "string" and stamp:sub(1, 1) == "-"
 end
 
-function ArjUI:mirrorMain(current)
+-- sysDataSendRequest carries the command but not send()'s echo flag.
+-- Mirror earlier script rows before automation sends a matching direction.
+function ArjUI:sendSilent(command)
+  self:mirrorMain()
+  send(command, false)
+end
+
+-- The direction has already been logged on the covered main console.
+-- Only suppress its exact, newly echoed tail during the corresponding send.
+-- Never filter incoming text, aliases with arguments or timer-driven mirrors.
+local walkDirections = {
+  n=true, s=true, e=true, w=true, ne=true, nw=true, se=true, sw=true, u=true, d=true,
+  north=true, south=true, east=true, west=true, northeast=true, northwest=true,
+  southeast=true, southwest=true, up=true, down=true,
+}
+
+function ArjUI:mirrorMain(current, command)
   if not self.console or self.hidden or not self.mainRow then return end
   local limit = current and current - 1 or getLastLineNumber("main") - 1
   if self.mainPending then
@@ -7665,6 +7770,8 @@ function ArjUI:mirrorMain(current)
     self.mainRow, self.mainCol = self:skipRoutedRows(self.mainPending, limit)
     self.mainPending = nil
   end
+  local walk = command and inWilderness(self) and walkDirections[trim(command):lower()]
+    and getConfig("showSentText")
   local row, col, moved = self.mainRow, self.mainCol, false
   while row <= limit do
     local text = (getLines("main", row, row + 1) or {})[1] or ""
@@ -7673,14 +7780,16 @@ function ArjUI:mirrorMain(current)
     while last < limit and continues(last + 1) do last = last + 1 end
     local tail = text:sub(col + 1)
     local rest = last > row and table.concat(getLines("main", row + 1, last + 1) or {}) or ""
-    if (tail .. rest):find("%S") then
+    -- Advance the mirror cursor as usual, even for queued moves.
+    local skip = walk and last == limit and tail .. rest == command
+    if not skip and (tail .. rest):find("%S") then
       moved = true
       if last == row then
         local x = chars(text:sub(1, col))
         moveCursor("main", x, row)
         if col == 0 then selectCurrentLine("main") else selectSection("main", x, chars(tail)) end
         copy("main")
-        appendBuffer("ArjUI_Console")
+        self:appendOutput(appendBuffer)
       else
         -- Join the rows in a hidden scratch line, then append that line, so
         -- links survive and GAME OUTPUT wraps it at its own width.
@@ -7703,11 +7812,11 @@ function ArjUI:mirrorMain(current)
         moveCursor(scratch, 0, 0)
         selectCurrentLine(scratch)
         copy(scratch)
-        appendBuffer("ArjUI_Console")
+        self:appendOutput(appendBuffer)
         clearWindow(scratch)
       end
-    elseif col == 0 then
-      self.console:echo("\n")
+    elseif not skip and col == 0 then
+      self:appendOutput(cecho, "\n")
     end
     -- Column 1 past an empty row marks it handled without emitting it again.
     if last < limit then row, col = last + 1, 0

@@ -1,5 +1,26 @@
 # Fixture provenance
 
+`surface-output.json` contains rendered test terrain for the GAME OUTPUT
+loopback scenario. The ANSI strings include the single-space separator,
+terminal escapes, margins and CRLF endings. The separate GMCP strings are
+the map field of Room.Map. Both use synthetic geography.
+
+- SBS at `8f606f3b891ad98d717ac53c678d82eda2491786` used the
+  `tests/async/test_terminal_modes_runtime.py` harness with the production
+  `display_map_room` and `AnsiString::term` functions. The test used an ANSI
+  terminal, GMCP, the map toggle on, a radius of six and a white `@` on plains.
+- New Duris at `13fecfb618296de74ccfddc2788d2c3bd0344b84` used
+  `crates/screen-text/map.rs`, `duris_defs::overland_map` and
+  `duris_defs::colour::to_terminal` on a radius-seven road through plains
+  with a column of water four squares east. The GMCP copy uses the same
+  indented map rows without the terminal separator.
+
+The companion varies the order of the GMCP and text copies. Room names,
+direction inputs, follower messages, delays and prompts are synthetic.
+The test observes GAME OUTPUT after each received line, including the
+interval between the map and the prompt. Run it with
+`python3 scripts/mudlet_test.py run --scenario surface-output`.
+
 `newduris-gmcp.json` was captured on 2026-12-04 from the Rust gateway and
 SpacetimeDB module at `487847c5e6b5be5e64d35f2fdd8e2bd2cbea7c2a`. A private
 loopback instance imported the pinned DurisWorld

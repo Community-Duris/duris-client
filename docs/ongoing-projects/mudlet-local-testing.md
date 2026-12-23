@@ -1,5 +1,59 @@
 # Local Mudlet testing — GUI/server connection audit
 
+## PR #77 review — 2026-12-23
+
+The first 2.20.4 candidate printed the mapper legend before its command,
+held 128 rows when the last came from a note or mapper notice, and dropped
+a script's `west` immediately before the silent `wlc` shortcut. Reproduced
+in disposable 5.1.2 profiles and extended the loopback fixture.
+
+All 80 `surface-output` checks passed with the revised package in isolated
+Linux profiles. Reviewed the walking, timeout, link, limit and disconnect
+captures on each build. The room text followed the colored map without
+extra command rows. The Lua error logs were empty and both 5.x Errors
+views were clean.
+
+| Mudlet | Run under `~/.local/share/duris-client-dev/pr77-review/` |
+| --- | --- |
+| 4.19.1, portable Qt 5 build | `minimum/proof/minimum-surface-output-1798062332` |
+| 5.0.1 | `focused501/20261223T214458Z-3f39200f-surface-output` |
+| 5.1.2 | `suite/surface-output/20261223T214044Z-bd38db61-surface-output` |
+
+Also reviewed the 5.1.2 console, chat and reinstall captures. The keyboard
+replay (`keyboard/20261223T214338Z-9c50e6d4-surface-output`) passed 25 checks
+with typed and keypad movement at sizes 9, 10 and 14. Live accounts and
+physical desktop scaling were outside these runs.
+
+## GAME OUTPUT surface movement — 2026-12-23
+
+Tested **2.20.4** with both games' [rendered terrain fixtures](../../tests/mudlet/fixtures/README.md)
+on loopback Telnet. The `surface-output` scenario passed 70 checks at
+1366×768 on Mudlet 4.19.1 (portable Qt 5 build), 5.0.1 and 5.1.2. Each of
+three queued moves published one complete room on its prompt. The SBS
+example used 12 rows, the New Duris example 16. Checked the walk, timeout,
+link and session checkpoints and the Lua error logs. The 5.x Errors
+views were clean. Separate native key tests passed with typed `e` and
+keypad 6, including sizes 9 and 14 on New Duris and 10 on SBS.
+
+For a screen check, an isolated 1920×1200 Mudlet 5.1.2 profile started
+with full scrollback and walked east 18 times. The loopback server used
+the Rust map renderer on synthetic terrain and delivered a follower line
+and a two-line prompt in separate writes, about 85 ms apart from the
+first map data to the prompt. Both versions received every room.
+
+| Client | GAME OUTPUT rows for 18 moves | Distinct vertical positions of the newest `@` |
+| --- | ---: | ---: |
+| 2.20.3 | 306 | 5 |
+| 2.20.4 | 288 | 1 |
+
+The 2.20.4 marker stayed at the same pixel in all 743 frames from the
+starting room onward, sampled at 120 fps. The row count difference is
+the 18 direction echoes. Room lengths were held constant. The check
+does not require different room descriptions to occupy the same height.
+The local comparison and measurements are under
+`~/.local/share/duris-client-dev/surface-output-2.20.4/`.
+Live game sessions and physical desktop scaling were not tested.
+
 ## PR #74 — wilderness centering — 2026-12-15
 
 Tested **2.20.1** in isolated Mudlet 5.1.2 profiles. The original review
