@@ -7,6 +7,7 @@
   ],
   "scale2_geometry": "2732x1536",
   "offline": {
+    "surface-output": "GAME OUTPUT terrain, queued directions, split Telnet replies, custom prompts and bounded recovery on both games",
     "newduris-wire": "Rust gateway bootstrap, reports, text-owned paging and scoped room actions",
     "game-session": "New Duris roster, same-character re-entry, timer cancellation and world-specific commands",
     "worlds": "World detection, wiki links, saved map source control and delayed downloads",

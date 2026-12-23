@@ -7,6 +7,26 @@ import threading
 import time
 
 
+def surface_step(connection, packet, game, step):
+    """Exercise the two renderers with GMCP on either side of the terminal map."""
+    terrain = json.loads((Path(__file__).parent / 'fixtures/surface-output.json').read_text())[game]
+    text = terrain['ansi'].encode()
+    room = f'Stone Highway {step}\r\nObvious exits: -N -E -S -W\r\n'.encode()
+    follower = b'\x1b[31mA fiery serpent\x1b[0m enters from the west.\r\n'
+    prompt = b'\r\n< 246h/246H 104v/110V Pos: standing >\r\n<> \xff\xf9'
+    if game == 'newduris':
+        connection.sendall(text)
+        packet('Room.Map', {'map': terrain['gmcp']})
+        connection.sendall(room)
+        time.sleep(.035)
+        connection.sendall(follower)
+        time.sleep(.05)
+        connection.sendall(prompt)
+    else:
+        packet('Room.Map', {'map': terrain['gmcp']})
+        connection.sendall(text + room + b'\r\nCustom prompt> \xff\xf9')
+
+
 class GMCPServer:
     def __init__(self, log, interfaces=False, newduris=False):
         self.log = Path(log)
@@ -22,6 +42,7 @@ class GMCPServer:
                 self.request.sendall(b'\xff\xfb\xc9')  # WILL GMCP
                 data = b''
                 command = bytearray()
+                surface = None
                 preparation = 'Char.SpellPreparation'
                 versioned = {"Duris.Time 1", preparation + " 1"}
                 if interfaces:
@@ -131,6 +152,17 @@ class GMCPServer:
                         if byte == 10:
                             phase = command.decode('utf-8').strip()
                             command.clear()
+                            if phase in {'surface-sbs', 'surface-newduris'}:
+                                surface, step = phase.removeprefix('surface-'), 0
+                                self.request.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                                packet('Room.Info', {'num': 0, 'name': 'Stone Highway', 'area': 'Surface',
+                                                     'coords': {}, 'exits': {'n': True, 'e': True}})
+                                self.request.sendall(b'Starting position> \xff\xf9')
+                                continue
+                            if surface and phase.lower() in {'e', 'east', 'sw'}:
+                                step += 1
+                                surface_step(self.request, packet, surface, step)
+                                continue
                             if rust:
                                 if phase == 'enter':
                                     for package, payload in rust['entry']:

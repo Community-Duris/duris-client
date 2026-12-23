@@ -1,5 +1,35 @@
 # Local Mudlet testing — GUI/server connection audit
 
+## GAME OUTPUT surface movement — 2026-12-23
+
+Tested **2.20.4** with both games' [rendered terrain fixtures](../../tests/mudlet/fixtures/README.md)
+on loopback Telnet. The `surface-output` scenario passed 70 checks at
+1366×768 on Mudlet 4.19.1 (portable Qt 5 build), 5.0.1 and 5.1.2. Each of
+three queued moves published one complete room on its prompt. The SBS
+example used 12 rows, the New Duris example 16. Checked the walk, timeout,
+link and session checkpoints and the Lua error logs. The 5.x Errors
+views were clean. Separate native key tests passed with typed `e` and
+keypad 6, including sizes 9 and 14 on New Duris and 10 on SBS.
+
+For a screen check, an isolated 1920×1200 Mudlet 5.1.2 profile started
+with full scrollback and walked east 18 times. The loopback server used
+the Rust map renderer on synthetic terrain and delivered a follower line
+and a two-line prompt in separate writes, about 85 ms apart from the
+first map data to the prompt. Both versions received every room.
+
+| Client | GAME OUTPUT rows for 18 moves | Distinct vertical positions of the newest `@` |
+| --- | ---: | ---: |
+| 2.20.3 | 306 | 5 |
+| 2.20.4 | 288 | 1 |
+
+The 2.20.4 marker stayed at the same pixel in all 743 frames from the
+starting room onward, sampled at 120 fps. The row count difference is
+the 18 direction echoes. Room lengths were held constant. The check
+does not require different room descriptions to occupy the same height.
+The local comparison and measurements are under
+`~/.local/share/duris-client-dev/surface-output-2.20.4/`.
+Live game sessions and physical desktop scaling were not tested.
+
 ## PR #74 — wilderness centering — 2026-12-15
 
 Tested **2.20.1** in isolated Mudlet 5.1.2 profiles. The original review

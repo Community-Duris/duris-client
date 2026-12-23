@@ -250,7 +250,7 @@ def session(run):
     map_server = MapServer(run / "map-requests.json")
     config["map_base"] = map_server.base
     wire_server = None
-    if config["scenario"] in {"server-wire", "protocol-wire", "newduris-wire"}:
+    if config["scenario"] in {"server-wire", "protocol-wire", "newduris-wire", "surface-output"}:
         from gmcp_server import GMCPServer
         wire_server = GMCPServer(run / "gmcp-client-messages.json", interfaces=config["scenario"] == "protocol-wire",
                                  newduris=config["scenario"] == "newduris-wire")
