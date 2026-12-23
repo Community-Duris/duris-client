@@ -1,5 +1,29 @@
 # Local Mudlet testing — GUI/server connection audit
 
+## PR #77 review — 2026-12-23
+
+The first 2.20.4 candidate printed the mapper legend before its command,
+held 128 rows when the last came from a note or mapper notice, and dropped
+a script's `west` immediately before the silent `wlc` shortcut. Reproduced
+in disposable 5.1.2 profiles and extended the loopback fixture.
+
+All 80 `surface-output` checks passed with the revised package in isolated
+Linux profiles. Reviewed the walking, timeout, link, limit and disconnect
+captures on each build. The room text followed the colored map without
+extra command rows. The Lua error logs were empty and both 5.x Errors
+views were clean.
+
+| Mudlet | Run under `~/.local/share/duris-client-dev/pr77-review/` |
+| --- | --- |
+| 4.19.1, portable Qt 5 build | `minimum/proof/minimum-surface-output-1798062332` |
+| 5.0.1 | `focused501/20261223T214458Z-3f39200f-surface-output` |
+| 5.1.2 | `suite/surface-output/20261223T214044Z-bd38db61-surface-output` |
+
+Also reviewed the 5.1.2 console, chat and reinstall captures. The keyboard
+replay (`keyboard/20261223T214338Z-9c50e6d4-surface-output`) passed 25 checks
+with typed and keypad movement at sizes 9, 10 and 14. Live accounts and
+physical desktop scaling were outside these runs.
+
 ## GAME OUTPUT surface movement — 2026-12-23
 
 Tested **2.20.4** with both games' [rendered terrain fixtures](../../tests/mudlet/fixtures/README.md)

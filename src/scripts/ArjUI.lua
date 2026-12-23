@@ -3621,7 +3621,7 @@ function ArjUI:onLoginDetected()
   if self.initialDataRequested then return end
   self.initialDataRequested = true
   if self.game and ArjAuto and not self.entryResumed then
-    for _,cmd in ipairs(ArjAuto.loginCommands or {}) do send(cmd,false) end
+    for _,cmd in ipairs(ArjAuto.loginCommands or {}) do self:sendSilent(cmd) end
   end
   self.entryResumed=nil
   -- Render after short delay to allow any pending GMCP data to arrive
@@ -5584,7 +5584,7 @@ end
 function ArjUI:note(text)
   -- An alias's own echoed command precedes its reply.
   self:mirrorMain()
-  if self.console then cecho(self:outputName(), text .. "<reset>\n") else cecho(text .. "<reset>\n") end
+  if self.console then self:appendOutput(cecho, text .. "<reset>\n") else cecho(text .. "<reset>\n") end
 end
 
 -- ============================================================
@@ -7304,10 +7304,6 @@ end
 local surfaceBuffer = "ArjUI_SurfaceOutput"
 local surfaceIndent = string.rep(" ", 11)
 
-function ArjUI:outputName()
-  return self.surfaceBatch and surfaceBuffer or self.console.name
-end
-
 local function inWilderness(ui)
   -- Room.Info is independent of mapper visibility, pause and map source.
   return ui.state.roomNum == 0 and not ui:atAccountMenu()
@@ -7332,8 +7328,9 @@ function ArjUI:flushSurfaceOutput()
   clearWindow(surfaceBuffer)
 end
 
-function ArjUI:appendOutput()
-  appendBuffer(self:outputName())
+-- Buffered copies, script messages and blank rows share the same limit.
+function ArjUI:appendOutput(write, ...)
+  write(self.surfaceBatch and surfaceBuffer or self.console.name, ...)
   if self.surfaceBatch and getLastLineNumber(surfaceBuffer) >= 128 then self:flushSurfaceOutput() end
 end
 
@@ -7363,7 +7360,7 @@ function ArjUI:routeOutputLine(text, prompt)
   end
   selectCurrentLine()
   copy()
-  self:appendOutput()
+  self:appendOutput(appendBuffer)
 end
 
 function ArjUI:setupRouteAll()
@@ -7749,6 +7746,13 @@ local function continues(row)
   return type(stamp) == "string" and stamp:sub(1, 1) == "-"
 end
 
+-- sysDataSendRequest carries the command but not send()'s echo flag.
+-- Mirror earlier script rows before automation sends a matching direction.
+function ArjUI:sendSilent(command)
+  self:mirrorMain()
+  send(command, false)
+end
+
 -- The direction has already been logged on the covered main console.
 -- Only suppress its exact, newly echoed tail during the corresponding send.
 -- Never filter incoming text, aliases with arguments or timer-driven mirrors.
@@ -7785,7 +7789,7 @@ function ArjUI:mirrorMain(current, command)
         moveCursor("main", x, row)
         if col == 0 then selectCurrentLine("main") else selectSection("main", x, chars(tail)) end
         copy("main")
-        self:appendOutput()
+        self:appendOutput(appendBuffer)
       else
         -- Join the rows in a hidden scratch line, then append that line, so
         -- links survive and GAME OUTPUT wraps it at its own width.
@@ -7808,11 +7812,11 @@ function ArjUI:mirrorMain(current, command)
         moveCursor(scratch, 0, 0)
         selectCurrentLine(scratch)
         copy(scratch)
-        self:appendOutput()
+        self:appendOutput(appendBuffer)
         clearWindow(scratch)
       end
     elseif not skip and col == 0 then
-      cecho(self:outputName(), "\n")
+      self:appendOutput(cecho, "\n")
     end
     -- Column 1 past an empty row marks it handled without emitting it again.
     if last < limit then row, col = last + 1, 0

@@ -1387,8 +1387,7 @@ function ArjMapper:legendLines()
 end
 
 function ArjMapper:showLegend()
-    local window = ArjUI and ArjUI.console and ArjUI:outputName()
-    local function put(text) if window then decho(window, text) else decho(text) end end
+    local function put(text) self:out(text, decho) end
     put("\n<200,170,110>== Wilderness map legend (server defaults) ==<r>\n")
     for _, line in ipairs(self:legendLines()) do put(line .. "\n") end
     put("<128,128,128>Your own choices from the game's 'glyphs' command replace these on the map.<r>\n")
@@ -1398,11 +1397,13 @@ end
 -- UTILITY
 -- ============================================================
 
-function ArjMapper:out(text)
+function ArjMapper:out(text, write)
+    write = write or cecho
     if ArjUI and ArjUI.console then
-        cecho(ArjUI:outputName(), text)
+        ArjUI:mirrorMain()
+        ArjUI:appendOutput(write, text)
     else
-        cecho(text)
+        write(text)
     end
 end
 

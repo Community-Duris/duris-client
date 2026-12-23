@@ -259,6 +259,11 @@ In wilderness rooms (`Room.Info.num == 0`), the mirror skips the newest
 command echo only when it matches the direction being sent. Long and short
 forms of the ten directions work for typed and keypad moves. Commands with
 arguments and game text still appear. This only affects GAME OUTPUT.
+Mudlet sends the command text to `sysDataSendRequest` without the echo flag.
+The package calls `ArjUI:sendSilent(command)` for automation that can send
+directions. It mirrors pending script output before calling `send(command, false)`.
+An external script that prints a direction and immediately sends the same
+direction silently can use this helper to preserve the printed line.
 
 Both games start a terminal terrain map with a line containing one space
 and indent each terrain row by eleven spaces. The router holds that separator

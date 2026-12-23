@@ -113,6 +113,14 @@ T.steps({
     setConfig("showSentText",true)
     T.check(table.concat(rows(first),"|")=="e|north|north gate|look east|south",
       "server and script directions, arguments and silent sends survive independently of mapper pause")
+    -- The loot shortcut sends west without an echo, even with profile echo enabled.
+    first=height()
+    local savedSend=send
+    send=T.originalSend
+    echo("west\n")
+    expandAlias("wlc",false)
+    send=savedSend
+    T.check(table.concat(rows(first),"|")=="west","silent movement preserves an identical script row")
     ArjMapper.state.enabled=true
     T.emit("Room.Info",{num=4101,name="Gate",exits={e=4102}})
     first=height()
@@ -129,6 +137,7 @@ T.steps({
     echo("MID-SCRIPT\n")
     T.originalSend("south")
     ArjUI:note("<cyan>MID-NOTE")
+    echo("BEFORE-MAPPER\n")
     ArjMapper:out("<yellow>MID-MAPPER<reset>\n")
     T.originalSend("look gate")
     feedTriggers("Companion tells your racewar: 'TEXT-FIRST'\n")
@@ -140,7 +149,7 @@ T.steps({
   end,verify=function()
     ArjUI.settings.chatGag=false
     local text=table.concat(rows(T.first),"|")
-    T.check(text==" |           ..^..|           ++#++|           ..M..|UPPER-MARGIN|MID-SCRIPT|MID-NOTE|MID-MAPPER|look gate|LOWER-MARGIN",
+    T.check(text==" |           ..^..|           ++#++|           ..M..|UPPER-MARGIN|MID-SCRIPT|MID-NOTE|BEFORE-MAPPER|MID-MAPPER|look gate|LOWER-MARGIN",
       "missing prompt releases ordered output once, honoring both chat gag orders: "..text)
     T.check(T.lines("main"):find("TEXT-FIRST",1,true) and T.lines("main"):find("GMCP-FIRST",1,true),
       "the main window retains gagged chat")
@@ -174,6 +183,22 @@ T.steps({
     T.check(contains("FIRST-LOOK"),"another map releases the previous incomplete move")
     feedTriggers(string.rep("SUSTAINED-OUTPUT\n",130))
     T.check(contains("SECOND-LOOK") and not ArjUI.surfaceBatch,"a long burst bounds the pending window")
+    local first=height()
+    checkPending("BEFORE-LEGEND")
+    expandAlias("mapper legend")
+    T.check(height()==first,"legend stays with the pending map")
+    feedTriggers("END-LEGEND\n")
+    ArjUI:flushSurfaceOutput()
+    T.check(table.concat(rows(first),"|"):find("BEFORE-LEGEND|mapper legend||== Wilderness map legend",1,true),
+      "mapper alias precedes its legend")
+    for _,writer in ipairs({"note","mapper"}) do
+      first=height()
+      checkPending("CAP-"..writer)
+      feedTriggers(string.rep("FILL\n",122))
+      T.check(height()==first,"127 rows still wait for the prompt")
+      if writer=="note" then ArjUI:note("ROW-128") else ArjMapper:out("ROW-128\n") end
+      T.check(height()==first+128 and rows(first)[128]=="ROW-128",writer.." releases the batch at 128 rows")
+    end
     checkPending("SEARCH-DURING-LOOK")
     ArjUI:searchOutput("older","SEARCH-DURING-LOOK")
     T.check(ArjUI.outputSearch.mark,"search sees the pending room")
