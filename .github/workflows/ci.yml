@@ -4,30 +4,110 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels its older run. Pushes to
+# master never cancel each other: each may publish a release.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    name: Syntax-check and build
+    name: Validate release and build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install luac (Lua 5.1, matching Mudlet)
         run: sudo apt-get update -q && sudo apt-get install -y -q lua5.1
 
-      - name: Lua syntax check
-        run: python3 build.py --check
+      - name: Lint Lua globals, risky Lua patterns and doc links
+        run: python3 -m unittest discover -s tests/lint -v
 
-      - name: Build package
-        run: python3 build.py -o build/duris-client.mpackage
+      - name: Release automation tests
+        run: python3 -m unittest discover -s tests/release -v
 
-      - name: Verify archive layout
+      - name: Validate changelog, Lua, XML, and committed package
+        run: python3 scripts/release.py --output "$RUNNER_TEMP/build"
+
+      - name: Summarize package
         run: |
-          set -e
-          unzip -l build/duris-client.mpackage
-          unzip -p build/duris-client.mpackage config.lua | grep -Fx "version = [[$(cat VERSION)]]"
+          {
+            echo "### Package $(cat VERSION)"
+            echo '```'
+            cat "$RUNNER_TEMP/build/SHA256SUMS.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - name: Checks left the checkout unchanged
+        run: |
+          git status --porcelain --untracked-files=all
+          test -z "$(git status --porcelain --untracked-files=all)"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: duris-client-${{ github.sha }}
-          path: build/duris-client.mpackage
+          path: ${{ runner.temp }}/build/*
+
+  lint:
+    name: Lint Lua (luacheck) and Python (ruff)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LUACHECK_VERSION: 1.2.0-1
+      RUFF_VERSION: 0.14.10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned luacheck and ruff
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q lua5.1 liblua5.1-0-dev luarocks
+          sudo luarocks --lua-version 5.1 install luacheck "$LUACHECK_VERSION"
+          pipx install "ruff==$RUFF_VERSION"
+
+      - name: Python tooling (ruff)
+        run: ruff check --output-format=github .
+
+      - name: Lua (luacheck)
+        run: |
+          set +e
+          luacheck src/scripts --codes --formatter plain > "$RUNNER_TEMP/luacheck.txt"
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/luacheck.txt"
+          if [ "$status" -ne 0 ]; then
+            {
+              echo "### luacheck failed (exit $status)"
+              echo '```'
+              cat "$RUNNER_TEMP/luacheck.txt"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$status"
+
+      - name: Checks left the checkout unchanged
+        run: test -z "$(git status --porcelain --untracked-files=all)"
+
+  runtime:
+    uses: ./.github/workflows/mudlet-runtime.yml
+
+  release:
+    name: Publish unreleased version
+    needs: [build, lint, runtime]
+    if: >-
+      github.repository == 'Community-Duris/duris-client' &&
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml

@@ -1,0 +1,757 @@
+{
+  "provenance": {
+    "description": "Production functions with isolated world/mechanics dependencies; no live player data.",
+    "server_commit": "08b98339dbfb6b2541f6647558428673c1735498",
+    "source_sha256": {
+      "src/net/gmcp.c": "acd2ff41f953ea7fc81eb45ac775db5a7e500117cf3a5cd3ec69c607ac3fe211",
+      "src/core/json_utils.c": "8e02f97976f697e1733912277688ed67f2547f5a4eeb9e0b1fd5220a8c50ad5d",
+      "src/core/structs.h": "a363be3cc722180f6146fbb7e7025d7c224c834ec4785d43a8e6ee5c37cfd91c",
+      "src/combat/fight.c": "d3733d3436ce5ddbeab88ed91315fa68f492cc5ea3ad76ce46cad6b3fd65ea49",
+      "src/ships/ships.h": "c5a9303ffc6c94d37c105383f9d177e46ae868ffde4b39dfaa103d8f65b65e06",
+      "src/ships/ship_utils.c": "de96519a881bfe64efb5f7f9a51145db07b6083bc1f60b64f6f0cdb0bbc83239",
+      "src/core/utility.c": "bf8850ec626bd99ac81cf82373c3f754d81e1287c3f5fb0143669a8b0d7e35bd",
+      "src/net/comm.c": "3658c4bd0f01086dd660937a782ea3a30cd3455f9afc8107a142b949d276ea8f",
+      "src/net/ws_handlers.c": "839c1172b5c1ed8a720c6ad4b1ba5c20842a3990a49ac7b510d7fc3394c36b3c",
+      "src/world/handler.c": "d147c088afbfe3fa6e4b0b5f1a7b156611f6dcee9eb18efc03e0abf97f88b844",
+      "src/world/condition.c": "e72613442f8a90c053716627204effae8fcc04c80819d8335597eca6d5532480",
+      "src/world/weather.c": "1d6a98b99d608cfebe818660a064af1ae4e6dfa19df838ea3405d94e38702067",
+      "src/world/world_quest.c": "a373017375ef66994e5a9eb580a1e43eb0796105cc6db2728dccd0aa606c8ff4",
+      "src/cmd/actinf.c": "ca6ded03d61a1b19f0f11b3f48f3c922c5567120c5e95a56c573ec006025b825",
+      "src/cmd/actnew.c": "58e73115f291dbc2609e499431d06e041c95efcddf027e6ba23006f022a5fd60",
+      "src/cmd/actobj.c": "afb4961e59f06452556c90a5be1f17f04c87041d92833428732c3030074c68b6",
+      "src/cmd/interp.c": "35bfb9cd4009765252c1e063d022aea2e924ac6e8c5d758b1246200efc3aea37",
+      "src/classes/salchemist.c": "d84bb4fc896613f5bae7fbe508ddd938a4eacbfdbe37c4b5ae8c6784c7d2c8dc",
+      "src/magic/magic.c": "625a0e32619e313d8a3a5461074dc8f0c04ee728f4f54e8c685fb202781b8f50",
+      "src/item/random_equipment.c": "f8e32700c470e4cc08b2934acf50be43294b315fc29a11ed5c6b702b2a2526d3",
+      "src/item/random_equipment_tables.c": "475ad1af3ed5684d1b09a35f485a7b7dd4b8c641cc1559436e635540a83cde30",
+      "src/core/safe_format.c": "c4d8266e5192bcc734b70d9675e274b3f7915a2643ae3b29f040d228b2c383c3",
+      "src/sql/sql.c": "76e69ee1942a7f8afba7ccff74ef8cde79d493975c8cb38b7fe6b46a518b4a78",
+      "tests/async/harness_stubs.cpp": "35f55109dfd82a2be416a5f023cb6fc55ef4ab73525789b6ee8669aae4c3387c",
+      "tests/async/gui_gmcp_contract_harness.cpp": "08903e3df14b33f6d8150cdbf8081690ec7ad62b2579d6c5a31e85353aaace6f",
+      "tests/async/test_gui_gmcp_contract.py": "6e9869283c08fea5e6abb03f7b55a59cb9ad02ed805b8fd2c8c3e580f9c9c61c"
+    }
+  },
+  "phases": {
+    "items-empty": [
+      {
+        "package": "Char.Items.List",
+        "data": {
+          "items": [],
+          "version": 1,
+          "context": "6658d8c0328bf81bfc0fa38e970b1c1a",
+          "process": "b3824104f8de60b170cecfad587bda5f",
+          "generation": "1",
+          "bodyRevision": "1",
+          "revision": "4",
+          "location": "inv",
+          "page": 0,
+          "available": true,
+          "complete": true
+        }
+      }
+    ],
+    "items-equipment": [
+      {
+        "package": "Char.Items.List",
+        "data": {
+          "items": [
+            {
+              "flags": [],
+              "description": "a blade",
+              "quantity": 1,
+              "slot": 16,
+              "selector": "@i:445d2b482e917f3082bc2ceaffbbb5d3:77",
+              "condition": " [ 0%]",
+              "slotName": "wielded"
+            }
+          ],
+          "version": 1,
+          "context": "6658d8c0328bf81bfc0fa38e970b1c1a",
+          "process": "b3824104f8de60b170cecfad587bda5f",
+          "generation": "1",
+          "bodyRevision": "1",
+          "revision": "5",
+          "location": "eq",
+          "page": 0,
+          "available": true,
+          "complete": true
+        }
+      }
+    ],
+    "items-nested": [
+      {
+        "package": "Char.Items.List",
+        "data": {
+          "items": [
+            {
+              "flags": [],
+              "description": "an inner bag",
+              "quantity": 1,
+              "slot": null,
+              "selector": "@i:7f1ff64011377d57f7a8093ccd073228:502",
+              "condition": " [ 0%]"
+            }
+          ],
+          "version": 1,
+          "context": "dcabbf228a230d5b88468ff7e9b44c37",
+          "process": "b3824104f8de60b170cecfad587bda5f",
+          "generation": "1",
+          "bodyRevision": "1",
+          "revision": "2",
+          "location": "@i:7f1ff64011377d57f7a8093ccd073228:501",
+          "page": 0,
+          "available": true,
+          "complete": true
+        }
+      }
+    ],
+    "combat-subjects": [
+      {
+        "package": "Combat.Update",
+        "data": {
+          "target": {
+            "name": "wolf",
+            "health": "small wounds",
+            "healthPercent": 80,
+            "position": "standing"
+          },
+          "tank": {
+            "name": "Ally",
+            "health": "awful",
+            "healthPercent": 5,
+            "position": "kneeling"
+          },
+          "revision": "1"
+        }
+      },
+      {
+        "package": "Combat.Update",
+        "data": {
+          "target": {
+            "name": "wolf",
+            "health": "small wounds",
+            "healthPercent": 80,
+            "position": "standing"
+          },
+          "tank": {
+            "name": "Ally",
+            "health": "awful",
+            "healthPercent": 5,
+            "position": "kneeling"
+          },
+          "revision": "1"
+        }
+      }
+    ],
+    "damage-secondary": [
+      {
+        "package": "Duris.Combat",
+        "data": {
+          "version": 1,
+          "context": "d2ba4f8e81d0b15485e035c5ab492e9f",
+          "process": "b3824104f8de60b170cecfad587bda5f",
+          "generation": "1",
+          "bodyRevision": "1",
+          "sequence": "1",
+          "kind": "damage",
+          "outcome": "applied",
+          "actor": "Actor",
+          "target": "Secondary",
+          "primary": false,
+          "damage": 17,
+          "damageType": "physical",
+          "critical": true
+        }
+      },
+      {
+        "package": "Duris.Combat",
+        "data": {
+          "version": 1,
+          "context": "6e86f630e2f345df8ba03ed9983084d7",
+          "process": "b3824104f8de60b170cecfad587bda5f",
+          "generation": "1",
+          "bodyRevision": "1",
+          "sequence": "1",
+          "kind": "damage",
+          "outcome": "applied",
+          "actor": "Actor",
+          "target": "Secondary",
+          "primary": false,
+          "damage": 17,
+          "damageType": "physical",
+          "critical": true
+        }
+      }
+    ],
+    "snapshot": [
+      {
+        "package": "Ship.Info",
+        "data": {
+          "shipKey": "1:9007199254740993",
+          "name": "Bronze Voyager",
+          "id": "AA",
+          "captain": "",
+          "class": 0,
+          "frags": 0,
+          "status": "sailing",
+          "maxSpeed": 18,
+          "contactRange": 35,
+          "sail": 0,
+          "maxSail": 130,
+          "bridge": {
+            "hullWeight": 330000,
+            "load": {
+              "current": 136,
+              "max": 165
+            },
+            "setHeading": 359,
+            "setSpeed": 8,
+            "displayCrewStamina": -20,
+            "crewStaminaBand": "fatigued",
+            "target": {
+              "id": "BB",
+              "name": "Enemy vessel"
+            }
+          },
+          "crewStamina": -400,
+          "maxCrewStamina": 800,
+          "repairStock": 0,
+          "chiefs": {
+            "sail": "",
+            "guns": "",
+            "repair": ""
+          },
+          "skills": {
+            "sail": 0,
+            "guns": 0,
+            "repair": 0
+          },
+          "skillMods": {
+            "sail": 0,
+            "guns": 0,
+            "repair": 0
+          },
+          "people": 2,
+          "maxPeople": 0,
+          "armor": {
+            "bow": [
+              80,
+              100
+            ],
+            "port": [
+              0,
+              0
+            ],
+            "stern": [
+              0,
+              0
+            ],
+            "starboard": [
+              0,
+              0
+            ]
+          },
+          "internal": {
+            "bow": [
+              40,
+              50
+            ],
+            "port": [
+              0,
+              0
+            ],
+            "stern": [
+              0,
+              0
+            ],
+            "starboard": [
+              0,
+              0
+            ]
+          },
+          "weapons": [
+            {
+              "slot": 2,
+              "name": "Long cannon",
+              "position": "stern",
+              "ammo": 5,
+              "maxAmmo": 12,
+              "damage": 100,
+              "ready": true,
+              "timer": 0,
+              "destroyed": true,
+              "positionLabel": "Rear",
+              "statusText": "Badly Damaged"
+            },
+            {
+              "slot": 4,
+              "name": "Long cannon",
+              "position": "bow",
+              "ammo": 5,
+              "maxAmmo": 12,
+              "damage": 0,
+              "ready": false,
+              "timer": 6,
+              "destroyed": false,
+              "positionLabel": "Forward",
+              "statusText": "6"
+            },
+            {
+              "slot": 6,
+              "name": "Long cannon",
+              "position": "stern",
+              "ammo": 5,
+              "maxAmmo": 12,
+              "damage": 0,
+              "ready": false,
+              "timer": 6,
+              "destroyed": false,
+              "positionLabel": "Rear",
+              "statusText": "6"
+            },
+            {
+              "slot": 8,
+              "name": "Long cannon",
+              "position": "bow",
+              "ammo": 5,
+              "maxAmmo": 12,
+              "damage": 0,
+              "ready": false,
+              "timer": 6,
+              "destroyed": false,
+              "positionLabel": "Forward",
+              "statusText": "6"
+            },
+            {
+              "slot": 10,
+              "name": "Long cannon",
+              "position": "stern",
+              "ammo": 5,
+              "maxAmmo": 12,
+              "damage": 0,
+              "ready": false,
+              "timer": 6,
+              "destroyed": false,
+              "positionLabel": "Rear",
+              "statusText": "6"
+            },
+            {
+              "slot": 12,
+              "name": "Long cannon",
+              "position": "bow",
+              "ammo": 5,
+              "maxAmmo": 12,
+              "damage": 0,
+              "ready": false,
+              "timer": 6,
+              "destroyed": false,
+              "positionLabel": "Forward",
+              "statusText": "6"
+            },
+            {
+              "slot": 14,
+              "name": "Long cannon",
+              "position": "stern",
+              "ammo": 5,
+              "maxAmmo": 12,
+              "damage": 0,
+              "ready": false,
+              "timer": 6,
+              "destroyed": false,
+              "positionLabel": "Rear",
+              "statusText": "6"
+            }
+          ],
+          "equipment": [
+            {
+              "slot": 3,
+              "name": "Test equipment",
+              "ready": false,
+              "timer": 6,
+              "damage": 21,
+              "statusText": "Badly Damaged"
+            },
+            {
+              "slot": 5,
+              "name": "Test equipment",
+              "ready": false,
+              "timer": 6,
+              "damage": 0,
+              "statusText": "6"
+            },
+            {
+              "slot": 7,
+              "name": "Test equipment",
+              "ready": false,
+              "timer": 6,
+              "damage": 0,
+              "statusText": "6"
+            },
+            {
+              "slot": 9,
+              "name": "Test equipment",
+              "ready": false,
+              "timer": 6,
+              "damage": 0,
+              "statusText": "6"
+            },
+            {
+              "slot": 11,
+              "name": "Test equipment",
+              "ready": false,
+              "timer": 6,
+              "damage": 0,
+              "statusText": "6"
+            },
+            {
+              "slot": 13,
+              "name": "Test equipment",
+              "ready": false,
+              "timer": 6,
+              "damage": 0,
+              "statusText": "6"
+            },
+            {
+              "slot": 15,
+              "name": "Test equipment",
+              "ready": false,
+              "timer": 6,
+              "damage": 0,
+              "statusText": "6"
+            }
+          ],
+          "cargo": {
+            "current": 5,
+            "max": 70,
+            "items": [
+              {
+                "slot": 0,
+                "name": "silk",
+                "crates": 3,
+                "invoicePrice": 156000,
+                "contraband": false
+              },
+              {
+                "slot": 1,
+                "name": "forbidden relics",
+                "crates": 2,
+                "invoicePrice": 56000,
+                "contraband": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "package": "Ship.Contacts",
+        "data": {
+          "shipKey": "1:9007199254740993",
+          "heading": 90,
+          "speed": 12,
+          "contacts": [
+            {
+              "id": "BB",
+              "name": "Enemy vessel",
+              "x": 54,
+              "y": 48,
+              "range": 5,
+              "bearing": 70,
+              "heading": 50,
+              "speed": 8,
+              "arc": "SF",
+              "race": "evil",
+              "status": "",
+              "targeting_you": true,
+              "you_targeting": true
+            }
+          ]
+        }
+      },
+      {
+        "package": "Room.Map",
+        "data": {
+          "map": "&+G@&n\n"
+        }
+      },
+      {
+        "package": "Combat.Update",
+        "data": {
+          "target": {
+            "name": "wolf",
+            "health": "big nasty wounds",
+            "healthPercent": 32,
+            "position": "on their ass"
+          },
+          "tank": null,
+          "revision": "2",
+          "round": {
+            "attacker": "Tester",
+            "damage": 8,
+            "damageType": "unknown",
+            "critical": false
+          }
+        }
+      },
+      {
+        "package": "Room.Info",
+        "data": {
+          "num": 22800,
+          "name": "Gate of \"Dawn\"",
+          "colored_name": "Gate of \"Dawn\"",
+          "area": "Test Zone",
+          "colored_area": "Test Zone",
+          "environment": "inside",
+          "coords": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "exits": {},
+          "doors": {},
+          "players": [],
+          "npcs": [],
+          "items": [],
+          "zone": 228,
+          "terrain": 0
+        }
+      },
+      {
+        "package": "Char.Status",
+        "data": {
+          "name": "Tester",
+          "level": 0,
+          "class": "Warrior",
+          "race": "Human",
+          "alignment": "neutral",
+          "guild": "",
+          "title": ""
+        }
+      },
+      {
+        "package": "Char.Affects",
+        "data": [
+          {
+            "name": "bless",
+            "id": 1,
+            "duration": 180,
+            "icon": "shield"
+          }
+        ]
+      },
+      {
+        "package": "Quest.Status",
+        "data": {
+          "remaining": 2,
+          "availability": "available",
+          "replacementDue": false,
+          "active": true,
+          "type": "kill",
+          "killCount": 2,
+          "killRequired": 5,
+          "target": "Go kill 5 bronze guardian (3 left) in Test Zone!",
+          "zoneNumber": 0,
+          "mapBought": false
+        }
+      },
+      {
+        "package": "Comm.Channel",
+        "data": {
+          "channel": "nchat",
+          "sender": "Tester",
+          "text": "hello",
+          "alignment": "good",
+          "timestamp": 1794318783
+        }
+      },
+      {
+        "package": "Group.Status",
+        "data": {
+          "members": [
+            {
+              "name": "Tester",
+              "level": 0,
+              "class": "Warrior",
+              "race": "Human",
+              "hp": 0,
+              "maxHp": 0,
+              "move": 0,
+              "maxMove": 0,
+              "position": "prone",
+              "rank": "head",
+              "isNpc": false,
+              "inRoom": true,
+              "targetNum": null,
+              "targetKeyword": null
+            },
+            {
+              "name": "Ally",
+              "level": 0,
+              "class": "Warrior",
+              "race": "Human",
+              "hp": 0,
+              "maxHp": 0,
+              "move": 0,
+              "maxMove": 0,
+              "position": "prone",
+              "rank": "front",
+              "isNpc": false,
+              "inRoom": true,
+              "targetNum": null,
+              "targetKeyword": null
+            }
+          ],
+          "size": 2,
+          "maxSize": 13
+        }
+      },
+      {
+        "package": "Char.Vitals",
+        "data": {
+          "hp": 70,
+          "maxHp": 100,
+          "mana": 18,
+          "maxMana": 0,
+          "move": 80,
+          "maxMove": 100,
+          "exp": 0,
+          "tnl": 0,
+          "platinum": 0,
+          "gold": 0,
+          "silver": 0,
+          "copper": 0,
+          "position": "on your ass",
+          "fighting": null,
+          "usesMana": false
+        }
+      }
+    ],
+    "clear": [
+      {
+        "package": "Group.Status",
+        "data": {
+          "members": [],
+          "size": 0,
+          "maxSize": 9
+        }
+      },
+      {
+        "package": "Char.Affects",
+        "data": []
+      },
+      {
+        "package": "Quest.Status",
+        "data": {
+          "remaining": 2,
+          "availability": "available",
+          "replacementDue": false,
+          "active": false,
+          "type": null,
+          "target": "",
+          "mapBought": false
+        }
+      },
+      {
+        "package": "Combat.Update",
+        "data": {
+          "target": null,
+          "tank": null,
+          "revision": "13"
+        }
+      },
+      {
+        "package": "Ship.Info",
+        "data": {}
+      },
+      {
+        "package": "Ship.Contacts",
+        "data": {
+          "contacts": []
+        }
+      }
+    ],
+    "control": [
+      {
+        "package": "Duris.Capabilities",
+        "data": {
+          "version": 1,
+          "enabled": true,
+          "features": {
+            "Duris.Capabilities": 1,
+            "Duris.Subscribe": 1,
+            "Duris.Time": 1,
+            "Duris.Session": 1,
+            "Duris.Combat": 1,
+            "Char.Items": 1,
+            "Char.Items.Get": 1,
+            "Char.SpellPreparation": 1,
+            "Duris.Links": 1
+          },
+          "supported": [
+            "Duris.Time",
+            "Char.Items"
+          ],
+          "interested": [
+            "Duris.Time"
+          ],
+          "active": [
+            "Duris.Time"
+          ],
+          "control": []
+        }
+      }
+    ],
+    "time": [
+      {
+        "package": "Duris.Time",
+        "data": {
+          "revision": "14",
+          "hour": 10,
+          "phase": "day",
+          "process": "b3824104f8de60b170cecfad587bda5f"
+        }
+      }
+    ],
+    "session-account": [
+      {
+        "package": "Duris.Session",
+        "data": {
+          "context": "167019b38eb794f62e5cfa45d5657d85",
+          "process": "b3824104f8de60b170cecfad587bda5f",
+          "generation": "0",
+          "state": "account",
+          "resumed": false,
+          "character": null
+        }
+      }
+    ],
+    "session-enter": [
+      {
+        "package": "Duris.Session",
+        "data": {
+          "context": "167019b38eb794f62e5cfa45d5657d85",
+          "process": "b3824104f8de60b170cecfad587bda5f",
+          "generation": "1",
+          "state": "playing",
+          "resumed": false,
+          "character": {
+            "name": "Tester",
+            "bodyRevision": "1"
+          }
+        }
+      }
+    ],
+    "session-clear": [
+      {
+        "package": "Duris.Session",
+        "data": {
+          "context": "167019b38eb794f62e5cfa45d5657d85",
+          "process": "b3824104f8de60b170cecfad587bda5f",
+          "generation": "2",
+          "state": "account",
+          "resumed": false,
+          "character": null
+        }
+      }
+    ]
+  }
+}

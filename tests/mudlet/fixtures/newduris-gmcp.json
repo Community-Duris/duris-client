@@ -1,0 +1,143 @@
+{
+  "server_commit": "487847c5e6b5be5e64d35f2fdd8e2bd2cbea7c2a",
+  "world_commit": "efb3757c069f1e67c22491239e1c2915241ad283",
+  "entry": [
+    [
+      "Room.Info",
+      {
+        "num": 133019,
+        "name": "The Tower of the Sorcerer",
+        "colored_name": "&+LThe Tower of the &+mSorcerer&n",
+        "area": "Tharnadia - City of Humans",
+        "colored_area": "&+WTharnadia &+L- City of &+CHumans&N",
+        "environment": "inside",
+        "coords": {
+          "x": 49,
+          "y": 7,
+          "z": 12
+        },
+        "exits": {
+          "d": 133017
+        },
+        "doors": {},
+        "players": [],
+        "npcs": [
+          {
+            "name": "a level 56 training dummy carved in the shape of a Human, posed as a Sorcerer in mid gear",
+            "colored_name": "&+La level 56 &+Ctraining dummy&+L carved in the shape of a &+CHuman&n&+L, posed as a &+MSorcerer&n&+L in mid gear&n",
+            "vnum": 1255,
+            "keyword": "training"
+          },
+          {
+            "name": "Alanan",
+            "colored_name": "&+WAlanan&N",
+            "vnum": 132648,
+            "keyword": "alanan"
+          }
+        ],
+        "items": [
+          {
+            "name": "the glowing portal",
+            "colored_name": "the &+Wglowing &+Mportal&n",
+            "vnum": 132666
+          }
+        ],
+        "zone": 1325,
+        "terrain": 0
+      }
+    ],
+    [
+      "Char.Status",
+      {
+        "name": "Portmage",
+        "level": 1,
+        "class": "&+MSorcerer&n",
+        "race": "Human",
+        "alignment": "good",
+        "guild": "",
+        "title": ""
+      }
+    ],
+    [
+      "Char.Vitals",
+      {
+        "hp": 31,
+        "maxHp": 31,
+        "mana": 18,
+        "maxMana": 18,
+        "move": 120,
+        "maxMove": 120,
+        "exp": 1,
+        "tnl": 1999,
+        "platinum": 0,
+        "gold": 0,
+        "silver": 0,
+        "copper": 0,
+        "position": "standing",
+        "fighting": null,
+        "usesMana": false
+      }
+    ],
+    [
+      "Quest.Status",
+      {
+        "remaining": 8,
+        "active": false,
+        "type": null,
+        "target": "",
+        "mapBought": false
+      }
+    ],
+    [
+      "Char.Affects",
+      []
+    ],
+    [
+      "Char.Wards",
+      []
+    ]
+  ],
+  "affects": [
+    {
+      "name": "armor",
+      "id": 1,
+      "duration": 1497,
+      "icon": "shield"
+    }
+  ],
+  "room": {
+    "num": 2006,
+    "name": "End of the Rocky Trail",
+    "colored_name": "&+YEnd of the Rocky Trail",
+    "area": "Valley of Crushk",
+    "colored_area": "&+YValley of Crushk&n",
+    "environment": "city",
+    "coords": {
+      "x": 150,
+      "y": 48,
+      "z": 1
+    },
+    "exits": {
+      "n": 2005,
+      "e": 40300
+    },
+    "doors": {},
+    "players": [
+      {
+        "name": "Roomfinder"
+      }
+    ],
+    "npcs": [],
+    "items": [],
+    "zone": 20,
+    "terrain": 1
+  },
+  "text": {
+    "spells": "\n1st CIRCLE:\ndetect magic                [in spellbook]\nmagic missile               [in spellbook]\nminor creation              [in spellbook]\n\n2nd CIRCLE:\nburning hands              \nchill touch                \nsleep                      \nstrength                   \n\n3rd CIRCLE:\nacid blast                 \nagility                    \nconcealment                \nshocking grasp             \n\n4th CIRCLE:\ndispel magic               \nfarsee                     \ninfravision                \nlevitate                   \nlightning bolt             \nminor paralysis            \nray of enfeeblement        \nwizard eye                 \n\n5th CIRCLE:\ncoldshield                 \ncone of cold               \ndimension door             \nminor globe of invulnerability  \nslowness                   \n\n6th CIRCLE:\ncolor spray                \nfeeblemind                 \nfireball                   \nfireshield                 \nice storm                  \nteleport                   \n\n7th CIRCLE:\nbigbys clenched fist       \ndetect invisibility        \nhaste                      \ninvisibility               \npower word blind           \npower word stun            \nreveal true name           \n\n8th CIRCLE:\ndispel invisible           \nfly                        \nimmolate                   \npower word kill            \nshadow shield              \n\n9th CIRCLE:\nelectrical execution       \nincendiary cloud           \nmass invisibility          \nprismatic ray              \nrelocate                   \n\n10th CIRCLE:\nbigbys crushing hand       \nchain lightning            \nmeteorswarm                \n\n11th CIRCLE:\nenlarge                    \nreduce                     \nsolbeeps missile barrage   \n\n12th CIRCLE:\ndeflect                    \nglobe of invulnerability   \n\n\n< 31h/31H 120v/120V Pos: standing >\n<> ",
+    "memorize": "\nYou can memorize 1 1st circle spell(s).\n\n< 31h/31H 120v/120V Pos: standing >\n<> ",
+    "time": "It is 7pm, on the Day of the Deception\nThe 9th Day of the Month of The Rotting, Year 2065.\nTime elapsed since boot-up: 0:00:39\nCurrent time is: Tue Oct 13 00:00:39 2026 (GMT)\n                 Mon Oct 12 19:00:39 2026 (EST)\n\n< 31h/31H 120v/120V Pos: standing >\n<> ",
+    "inv": "You are carrying:\na little round wooden shield\n[4] a small bandage\na quill\na spellbook\n[2] a light blue scarf\nan amber-colored rod\na shabby alligator skin jerkin\na pair of tight black slippers\na spellbook\na quill\na hard leather cloak\na thin leather belt\n[2] a large wooden torch\na small leather bag\na small leather-bound book\na stout oaken cudgel\na thin steel dagger\na small wooden mace\n\n< 31h/31H 120v/120V Pos: standing >\n<> ",
+    "eq": "You are using:\nNothing.\n\n< 31h/31H 120v/120V Pos: standing >\n<> ",
+    "who": "Until level two, who lists only the immortals online.\n Listing of the Gods\n-=-=-=-=-=-=-=-=-=-=-\n<None>\n\nThere are 0 visible god(s) on.\n\n< 31h/31H 120v/120V Pos: standing >\n<> "
+  }
+}

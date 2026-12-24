@@ -1,0 +1,1495 @@
+{
+  "date": "2026-10-23",
+  "candidate": {
+    "version": "2.1.2",
+    "sha256": "4db36dead898d086bc44574aba6cf5ce67267c8b4197bfaf8b711653c982caa7",
+    "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+  },
+  "source_sha256": {
+    "VERSION": "9f6271951edca02e0c8a669a79930626717b77f0443ad8a327b93a52e4194829",
+    "src/config.lua": "74ab009ad7c91e665b33ab2ae0adc967d84c9e1dccbb5c6ec8f99221068d9fe7",
+    "src/scripts/ArjAuto.lua": "5ac63ee270f0565588abd049dd91fcef0000596ff455e0ed931c7d4e45496c48",
+    "src/scripts/ArjMapper.lua": "c51c256efe0fb50c5441af09491c1d6ea8e24ee37c240d9eb30f228f7052f55c",
+    "src/scripts/ArjUI.lua": "e658dd28c2f574efbd15231c844b65402345057fd223b0a7ecd0724acbfa45f8",
+    "tests/mudlet/fixtures/assertion-error.lua": "0fb1cd524b09681d6118214dae83ff8d759c7f4a88fc3de127e23a99aa1e0fdf",
+    "tests/mudlet/fixtures/chat.lua": "7d00f667c783dff81681227c937b9336da8a6aa0c9f159fcc65d15e83e9cdaee",
+    "tests/mudlet/fixtures/combat.lua": "3aece1775680ae199157ea103c46fc875000f9c3560860e9c0d094ce306a5b74",
+    "tests/mudlet/fixtures/connections.lua": "738cee5b303fb4ce65f032b2c6efd557a0c527c7d803c263a8f8e92fcd56ba45",
+    "tests/mudlet/fixtures/controls.lua": "c10204ab29fcc6eba4b05f9d0346245d6c7456f551bc1bd652fb5c1b5388a32a",
+    "tests/mudlet/fixtures/crowded.lua": "878bceb990e0f9f8b210e0b1bf6a463223e0ef70f08126ce70496c8b488797d1",
+    "tests/mudlet/fixtures/event-error.lua": "1af735bb4892151a1d62585166f08c83f25c0f4977ac166c69514d6f7c3c7de3",
+    "tests/mudlet/fixtures/information.lua": "4766e9e44292519a716c3f55b3c3816c0f16900b140db7336e67aa434208ed3a",
+    "tests/mudlet/fixtures/layout.lua": "4f60984576c68dc70237361baedb17a3d3d24fc4c22c8f28b70f11eb534d5a0a",
+    "tests/mudlet/fixtures/lifecycle.lua": "fe0d10c280425b4c7810443fe090a69b035719577f13c7a694abeec6b7bc603c",
+    "tests/mudlet/fixtures/login.lua": "07b1e5384f2a9b91f14b74268d7f41001a553b77f9f4104dc95f1c2a378fd625",
+    "tests/mudlet/fixtures/lowhp.lua": "7c009ca0bdca1ceeb20c540a32cca3824645448a64cdd87cd239c5e4c81ffa96",
+    "tests/mudlet/fixtures/map-colors.lua": "36ed99d4459dbdb4ffe4dbddd1927e406a8f73c9f0e606de54e1ea44a577252b",
+    "tests/mudlet/fixtures/maps.lua": "77980bca8e463c7ebd34e1e59d8395ab762c741bcdb5ba52c4260ce08e5b4507",
+    "tests/mudlet/fixtures/reopen.lua": "8f77d0b956a468a8f063d8f94c3f056cb2eaaafcaa79fa8696594022ca303460",
+    "tests/mudlet/fixtures/server-wire.lua": "dbea8814ebcdc945a2a221d0976b20329de9b9014ade993a2cba5ca9934bc61a",
+    "tests/mudlet/fixtures/text.lua": "97831e2917ae7b6b35abc289a25219bd703335f99e0323aa7fbd33657bb3e091",
+    "tests/mudlet/fixtures/timer-error.lua": "8eb8d02e9afaafccf638d79cf278c35d9f1015193b675ed0aa85f63a02bc54ae",
+    "tests/mudlet/fixtures/vitals.lua": "fe6b88741fe134bd372c5d671b7dc5438045c7c46d93b330662fa61f7a123082",
+    "scripts/mudlet_test.py": "a3c184780d51a137a471e6559233ddb07674e7e8e001a60f749e2b798748070f"
+  },
+  "current_full_suite": [
+    {
+      "case": "lowhp",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "08c62579b88017cd0a09b53fe02258ee988467e04595565457e5ba63d731cd3b",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/lowhp/20261023T101120Z-1d2479f7-lowhp",
+      "assertions": 29,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "vitals",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "08c62579b88017cd0a09b53fe02258ee988467e04595565457e5ba63d731cd3b",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/vitals/20261023T101120Z-7fb1cc9f-vitals",
+      "assertions": 10,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "crowded",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "08c62579b88017cd0a09b53fe02258ee988467e04595565457e5ba63d731cd3b",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/crowded/20261023T101120Z-22570d7a-crowded",
+      "assertions": 7,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "combat",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "2ecc7bc41862d83ce477b11f5ee5f7c4cba9701c968752989ec1d3a59d8c2cf4",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/combat/20261023T101129Z-ed930b0b-combat",
+      "assertions": 14,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "chat",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "f2558849823cbc093e77e91fef2720b720c68d14fb515f476f35f6cb928a6324",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/chat/20261023T101131Z-14a344fb-chat",
+      "assertions": 17,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "information",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "891bd629728f6086cc162050dde6a59895bdfadbec53541092749840280a4185",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/information/20261023T101132Z-fc7e746a-information",
+      "assertions": 20,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "maps",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "12bf1f90d82b20e40abd3686991c7640f4415bb465f493d75be58e64c75e8058",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/maps/20261023T101139Z-2ee9911d-maps",
+      "assertions": 90,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "map-colors",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "cba0da92250a8402920a72f1ed21b82dc2ff7265cd5c1f3f8fd5b46a3d03350e",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/map-colors/20261023T101145Z-10306852-map-colors",
+      "assertions": 23,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "controls",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "947edb43ab238cf33a0c6983843fba09a63c8300f5ce87a1a0f9a5dc3ebcea07",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/controls/20261023T101148Z-e8fecd33-controls",
+      "assertions": 131,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "login",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "899ce5e53f70e041c78ea6ad2075950fd0eb04c97cda479524c40f289d3b2c89",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/login/20261023T101155Z-fa161600-login",
+      "assertions": 6,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "text",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "49547601e6706992a768204baf02bafb9d43fb2b7c3c368bc696375aae91347e",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/text/20261023T101204Z-d0169055-text",
+      "assertions": 15,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "lifecycle",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "d2a40c4a195ea71e94cc4047e3d777ca9e30c83c3a394325e3740fbc26f00f71",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/lifecycle/20261023T101205Z-422a40a5-lifecycle",
+      "assertions": 337,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "connections",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "f14632ac7ea758443979a053f641d2a7b64eaa9795398a519440c12bd9ee7954",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/connections/20261023T101215Z-1c1dae93-connections",
+      "assertions": 115,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "server-wire",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "bfba25073eef22a38dc762997bc2337259ba9e879b118fbe621bf8d37e7f7df1",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/server-wire/20261023T101221Z-b4f1b3ce-server-wire",
+      "assertions": 27,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "layout",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "5030d38f25ecfa8e3bf0e5815be2af6e889b3945202ae0eb1070aff94760bfcc",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/layout/20261023T101228Z-35a9b519-layout",
+      "assertions": 132,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "assertion-error",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "716f6c3f3473de2738d68dd39aa4a677692b694cf3ad7a4eed95b2bc58806a80",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/assertion-error/20261023T101234Z-e0ae9b5e-assertion-error",
+      "assertions": 5,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "timer-error",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "7562b81fca7e7074c298969b6cda40d1a60c6a266755b7db47f550a1b5b67da3",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/timer-error/20261023T101236Z-bc8182f9-timer-error",
+      "assertions": 4,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "event-error",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "fa010d260ccae3ca2e9f9312671931cb88e0ade4f7e403aa71e0482a2757a5dc",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/event-error/20261023T101242Z-cd2ff99d-event-error",
+      "assertions": 4,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "wrong-profile",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "9fdf26b0bcbd045be7abb9039de3f4de6091814a2bd16f063054a3c97a78a746",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/wrong-profile/20261023T101244Z-296f4df0-lowhp",
+      "assertions": 0,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "wrong-candidate",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "3b52550d41caf7363dda06f3af2ae4613a10bf6717a1f434d69f5e5c62be3e8a",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/wrong-candidate/20261023T101250Z-0a04edb5-lowhp",
+      "assertions": 0,
+      "normal_shutdown": true,
+      "cleanup": true
+    },
+    {
+      "case": "no-readiness",
+      "candidate": {
+        "version": "2.1.2",
+        "sha256": "4a0449633e1351fc832d56757c984db2a75bcf079b5c8330d8e749c09f21f11a",
+        "payload_sha256": "15593d0128aa2dd8f874d27cd1f04d8d1410fa745c37c0caad758bd21dea7b61"
+      },
+      "passed": true,
+      "run": "/tmp/duris-pr12-portable-final/no-readiness/20261023T101256Z-d4369b1a-lowhp",
+      "assertions": 0,
+      "normal_shutdown": true,
+      "cleanup": true
+    }
+  ],
+  "current_review_record": "../issue-5/review-2026-10-23.json",
+  "historical_parent_evidence": {
+    "date": "2026-10-23",
+    "candidate": {
+      "version": "2.0.2",
+      "sha256": "83295b6c8e8e9fecea8f49bea4cc8b89844efd2b28d1c38fe02a599823886067",
+      "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+    },
+    "source_sha256": {
+      "VERSION": "b4b16faea52dc04ccfe32f7b342094855923ebf599a3cac1940470a2d6d7c261",
+      "src/config.lua": "74ab009ad7c91e665b33ab2ae0adc967d84c9e1dccbb5c6ec8f99221068d9fe7",
+      "src/scripts/ArjAuto.lua": "5ac63ee270f0565588abd049dd91fcef0000596ff455e0ed931c7d4e45496c48",
+      "src/scripts/ArjMapper.lua": "4789f611a3c3fd022fcf6d084d719e7bf70b8f2e9c80f85e2e2402f2424148ed",
+      "src/scripts/ArjUI.lua": "8209f23b1d20b9f0d62340f60e1f3397b8fd9ae2b37c15984ac44e3941240409",
+      "tests/mudlet/fixtures/assertion-error.lua": "0fb1cd524b09681d6118214dae83ff8d759c7f4a88fc3de127e23a99aa1e0fdf",
+      "tests/mudlet/fixtures/chat.lua": "07dfdf3477af1feceaca339059bf9e4ac3bfd995a69b35adcdb9ae2ea4fcda3f",
+      "tests/mudlet/fixtures/combat.lua": "3aece1775680ae199157ea103c46fc875000f9c3560860e9c0d094ce306a5b74",
+      "tests/mudlet/fixtures/connections.lua": "738cee5b303fb4ce65f032b2c6efd557a0c527c7d803c263a8f8e92fcd56ba45",
+      "tests/mudlet/fixtures/controls.lua": "c10204ab29fcc6eba4b05f9d0346245d6c7456f551bc1bd652fb5c1b5388a32a",
+      "tests/mudlet/fixtures/crowded.lua": "878bceb990e0f9f8b210e0b1bf6a463223e0ef70f08126ce70496c8b488797d1",
+      "tests/mudlet/fixtures/event-error.lua": "1af735bb4892151a1d62585166f08c83f25c0f4977ac166c69514d6f7c3c7de3",
+      "tests/mudlet/fixtures/information.lua": "4766e9e44292519a716c3f55b3c3816c0f16900b140db7336e67aa434208ed3a",
+      "tests/mudlet/fixtures/layout.lua": "cf026d70d2786c9ce30f3e631bcc6b1e3b28931735ea3415baa4849ceb8f5292",
+      "tests/mudlet/fixtures/lifecycle.lua": "4de65155e95196819845a4c56f1e25bca05bb28b8932816b1f4e290f31a29129",
+      "tests/mudlet/fixtures/login.lua": "07b1e5384f2a9b91f14b74268d7f41001a553b77f9f4104dc95f1c2a378fd625",
+      "tests/mudlet/fixtures/lowhp.lua": "7c009ca0bdca1ceeb20c540a32cca3824645448a64cdd87cd239c5e4c81ffa96",
+      "tests/mudlet/fixtures/map-colors.lua": "36ed99d4459dbdb4ffe4dbddd1927e406a8f73c9f0e606de54e1ea44a577252b",
+      "tests/mudlet/fixtures/maps.lua": "77980bca8e463c7ebd34e1e59d8395ab762c741bcdb5ba52c4260ce08e5b4507",
+      "tests/mudlet/fixtures/reopen.lua": "8f77d0b956a468a8f063d8f94c3f056cb2eaaafcaa79fa8696594022ca303460",
+      "tests/mudlet/fixtures/server-wire.lua": "dbea8814ebcdc945a2a221d0976b20329de9b9014ade993a2cba5ca9934bc61a",
+      "tests/mudlet/fixtures/text.lua": "97831e2917ae7b6b35abc289a25219bd703335f99e0323aa7fbd33657bb3e091",
+      "tests/mudlet/fixtures/timer-error.lua": "8eb8d02e9afaafccf638d79cf278c35d9f1015193b675ed0aa85f63a02bc54ae",
+      "tests/mudlet/fixtures/vitals.lua": "fe6b88741fe134bd372c5d671b7dc5438045c7c46d93b330662fa61f7a123082",
+      "scripts/mudlet_test.py": "aeaff49ddf7086660c4d01a1289d3cf4e790725c4593ba9ca3a928b470595a25"
+    },
+    "current_full_suite": [
+      {
+        "case": "lowhp",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "2b5a5494c826a3e71881c20a2c1b0c9509645507805273d5553408769be3e25f",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/lowhp/20261023T100639Z-353ca6ed-lowhp",
+        "assertions": 29,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "vitals",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "f7f10fd9862b03482cbfe997addfa191ae25f70d924cf766bfc78da7ef1f98d3",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/vitals/20261023T100642Z-c5a419dc-vitals",
+        "assertions": 10,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "crowded",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "2b5a5494c826a3e71881c20a2c1b0c9509645507805273d5553408769be3e25f",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/crowded/20261023T100639Z-6b4387ae-crowded",
+        "assertions": 7,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "combat",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "8b1b0475aede56f963af580a7e51d1b3c48c912cd5b950e7663fc74e08c49d99",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/combat/20261023T100649Z-0a10a688-combat",
+        "assertions": 14,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "chat",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "d666f4043e09a37bbe20015eaf8b8368aa7cffe6b40f439a13bbf75ddc7fd043",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/chat/20261023T100652Z-f8360d7b-chat",
+        "assertions": 17,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "information",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "d666f4043e09a37bbe20015eaf8b8368aa7cffe6b40f439a13bbf75ddc7fd043",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/information/20261023T100653Z-baf4d1c3-information",
+        "assertions": 20,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "maps",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "9abca2e6fd4b04c3a07da60dec3f0a6126a2e31f47ad39f16cfd18d4747b182a",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/maps/20261023T100700Z-18d59f78-maps",
+        "assertions": 90,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "map-colors",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "ea7a48a78d9bdecfeb8dd74f2f6e7c9c495b648b0ef355ed14268a3a669d0110",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/map-colors/20261023T100707Z-15179895-map-colors",
+        "assertions": 23,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "controls",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "87dc56260c200449c6e7b440e664be6590eeec9f741f7bf4ae952a17dabb7215",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/controls/20261023T100710Z-bff221e7-controls",
+        "assertions": 131,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "login",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "c8da5ebcb3ab870f83fd5c3b53a4b864a2e00a15e4b82af35b3a9a1044cdfded",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/login/20261023T100719Z-463f3337-login",
+        "assertions": 6,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "text",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "45832a31ea6516c1cfcd3d2dc1561ddc16dcc7861b2ca876d050150867a5e2bd",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/text/20261023T100728Z-159ec344-text",
+        "assertions": 15,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "lifecycle",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "90890978a288de403f9e41cad57b2f94f9751c8b79407ab29921bfe2d1ae9bda",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/lifecycle/20261023T100731Z-432f0eec-lifecycle",
+        "assertions": 324,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "connections",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "f21c0b204dd4719ed0590c7888feceb979525c189cbc499823afed4e2fd133fa",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/connections/20261023T100740Z-ab924633-connections",
+        "assertions": 115,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "server-wire",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "5979cb88169b7f4c8cfa32b073eec296950fe3196b93d0fde507259b49e98f6c",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/server-wire/20261023T100746Z-2e686ea6-server-wire",
+        "assertions": 27,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "layout",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "b797bba217759008bbde87c051b431b9319e804e235645dabd6130ce8635fe17",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/layout/20261023T100751Z-41347635-layout",
+        "assertions": 102,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "assertion-error",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "53be4d9a8ba8cf0a7cb9db3050a650c1f207834dc8d4ac7a2f3e2a6ed5b0bad1",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/assertion-error/20261023T100758Z-03cce2b9-assertion-error",
+        "assertions": 5,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "timer-error",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "8b69a1d1db5f047f17d5c9b17de5e2f56058fefada7fac8d332bb6b90d65bb42",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/timer-error/20261023T100801Z-03f2a0e6-timer-error",
+        "assertions": 4,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "event-error",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "127676c6f65eee67e7da1b8a09e6afb239ec36cc362e17c876ce1e0dd9680ffc",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/event-error/20261023T100806Z-c1ef7196-event-error",
+        "assertions": 4,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "wrong-profile",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "e65c2e85d87cdb33172645ef458a2ad9132bfa9e0129fa2955a32579b7b5ef73",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/wrong-profile/20261023T100809Z-781de67c-lowhp",
+        "assertions": 0,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "wrong-candidate",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "11d138d1a1f89bf0df5278940406b3b668df6367db472407a1680dea30639ad1",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/wrong-candidate/20261023T100811Z-86d193b9-lowhp",
+        "assertions": 0,
+        "normal_shutdown": true,
+        "cleanup": true
+      },
+      {
+        "case": "no-readiness",
+        "candidate": {
+          "version": "2.0.2",
+          "sha256": "45a1a5514e0851d48b2bcef1226cb782764459212f6ec8fcb68aad1aba96025c",
+          "payload_sha256": "168dbc4187f6b23f43c150220822e4098ee832b00002debf84180ac777108211"
+        },
+        "passed": true,
+        "run": "/tmp/duris-pr9-portable-final/no-readiness/20261023T100815Z-79fa924b-lowhp",
+        "assertions": 0,
+        "normal_shutdown": true,
+        "cleanup": true
+      }
+    ],
+    "current_review_record": "review-2026-10-23.json",
+    "historical_prior_evidence": {
+      "date": "2026-10-23",
+      "candidate": {
+        "version": "2.0.1",
+        "sha256": "563bc22c81a18e8c4c5a439c747ccabd1f4de238d56e20d15aa64dc5a3c5a9a3",
+        "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+      },
+      "source_sha256": {
+        "VERSION": "fe840f52fb5578d3f77eb497115eb02c6036601c3a53e60df7995c7276baa77a",
+        "src/config.lua": "74ab009ad7c91e665b33ab2ae0adc967d84c9e1dccbb5c6ec8f99221068d9fe7",
+        "src/scripts/ArjAuto.lua": "5ac63ee270f0565588abd049dd91fcef0000596ff455e0ed931c7d4e45496c48",
+        "src/scripts/ArjMapper.lua": "efe1c0f45556f1240a04000b0638f682ba59b85d89dd5ea1b5404cae4fc09848",
+        "src/scripts/ArjUI.lua": "8a3e75a8cd5df8e02ecf93798bf0b966df7e8235bc75345903db3aae095de89c",
+        "tests/mudlet/fixtures/assertion-error.lua": "0fb1cd524b09681d6118214dae83ff8d759c7f4a88fc3de127e23a99aa1e0fdf",
+        "tests/mudlet/fixtures/chat.lua": "07dfdf3477af1feceaca339059bf9e4ac3bfd995a69b35adcdb9ae2ea4fcda3f",
+        "tests/mudlet/fixtures/combat.lua": "3aece1775680ae199157ea103c46fc875000f9c3560860e9c0d094ce306a5b74",
+        "tests/mudlet/fixtures/connections.lua": "738cee5b303fb4ce65f032b2c6efd557a0c527c7d803c263a8f8e92fcd56ba45",
+        "tests/mudlet/fixtures/controls.lua": "c10204ab29fcc6eba4b05f9d0346245d6c7456f551bc1bd652fb5c1b5388a32a",
+        "tests/mudlet/fixtures/crowded.lua": "878bceb990e0f9f8b210e0b1bf6a463223e0ef70f08126ce70496c8b488797d1",
+        "tests/mudlet/fixtures/event-error.lua": "1af735bb4892151a1d62585166f08c83f25c0f4977ac166c69514d6f7c3c7de3",
+        "tests/mudlet/fixtures/information.lua": "4766e9e44292519a716c3f55b3c3816c0f16900b140db7336e67aa434208ed3a",
+        "tests/mudlet/fixtures/layout.lua": "5f19d73b4dc10c759569a956d15f9fa5481d9d98a183b56a2de0b7dd878b42db",
+        "tests/mudlet/fixtures/lifecycle.lua": "4de65155e95196819845a4c56f1e25bca05bb28b8932816b1f4e290f31a29129",
+        "tests/mudlet/fixtures/login.lua": "07b1e5384f2a9b91f14b74268d7f41001a553b77f9f4104dc95f1c2a378fd625",
+        "tests/mudlet/fixtures/lowhp.lua": "7c009ca0bdca1ceeb20c540a32cca3824645448a64cdd87cd239c5e4c81ffa96",
+        "tests/mudlet/fixtures/map-colors.lua": "36ed99d4459dbdb4ffe4dbddd1927e406a8f73c9f0e606de54e1ea44a577252b",
+        "tests/mudlet/fixtures/maps.lua": "d8b6d45fafefda9af259e0e4d35ef86292ff3d00bcd748b625b7fda07cbda845",
+        "tests/mudlet/fixtures/reopen.lua": "8f77d0b956a468a8f063d8f94c3f056cb2eaaafcaa79fa8696594022ca303460",
+        "tests/mudlet/fixtures/server-wire.lua": "dbea8814ebcdc945a2a221d0976b20329de9b9014ade993a2cba5ca9934bc61a",
+        "tests/mudlet/fixtures/text.lua": "97831e2917ae7b6b35abc289a25219bd703335f99e0323aa7fbd33657bb3e091",
+        "tests/mudlet/fixtures/timer-error.lua": "8eb8d02e9afaafccf638d79cf278c35d9f1015193b675ed0aa85f63a02bc54ae",
+        "tests/mudlet/fixtures/vitals.lua": "fe6b88741fe134bd372c5d671b7dc5438045c7c46d93b330662fa61f7a123082",
+        "scripts/mudlet_test.py": "aeaff49ddf7086660c4d01a1289d3cf4e790725c4593ba9ca3a928b470595a25"
+      },
+      "current_full_suite": [
+        {
+          "case": "lowhp",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "948b14a06a391d22544574357a603c0f14619f759a996eafdc6fa4da8e7d3215",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/lowhp/20261023T094344Z-2d659c70-lowhp",
+          "assertions": 29,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "vitals",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "01855f0b39f5633c6d0ad443792efd77c79a7fa6dd4150e3a3f711e30a70d547",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/vitals/20261023T094346Z-e8d1e231-vitals",
+          "assertions": 10,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "crowded",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "948b14a06a391d22544574357a603c0f14619f759a996eafdc6fa4da8e7d3215",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/crowded/20261023T094344Z-29a3016b-crowded",
+          "assertions": 7,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "combat",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "0111b03e3519e82ac52c3b2f72c017a7c0c61ee2fd3dbb67503b7e6d02c9da66",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/combat/20261023T094351Z-2de2fe95-combat",
+          "assertions": 14,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "chat",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "21c75bb618479d94a45b96331842ded8f75f9d22de2d53ab95fc54a41577c082",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/chat/20261023T094354Z-7dea3ca0-chat",
+          "assertions": 17,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "information",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "21c75bb618479d94a45b96331842ded8f75f9d22de2d53ab95fc54a41577c082",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/information/20261023T094355Z-ab87b3b4-information",
+          "assertions": 20,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "maps",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "daac81c254018f1194657b380abd62c6d4e69cd2de3e6b6c65eeb707ff9bc617",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/maps/20261023T094400Z-0a426c7d-maps",
+          "assertions": 45,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "map-colors",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "b5daf2b793cfa806ec1570c037af34e919b86c736fed0afd7311221e5d7c6572",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/map-colors/20261023T094406Z-e4f85d47-map-colors",
+          "assertions": 23,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "controls",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "f88633dff05abcedf6d45874c7be853592f2c06d945329104c2868693d2d1d3c",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/controls/20261023T094409Z-cb129a3a-controls",
+          "assertions": 131,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "login",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "75c733e15c9f6e9a5b4004851641cfd25cdf4b741337f6c2ef8063047c5de66e",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/login/20261023T094415Z-57e5cc31-login",
+          "assertions": 6,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "text",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "150975b5a6edd1ce4a7786d54bec373c87001ac6c63830db0f8c5e1f06ee0da6",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/text/20261023T094424Z-7b8e2b2e-text",
+          "assertions": 15,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "lifecycle",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "150975b5a6edd1ce4a7786d54bec373c87001ac6c63830db0f8c5e1f06ee0da6",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/lifecycle/20261023T094425Z-772857a6-lifecycle",
+          "assertions": 324,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "connections",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "d54e2d13bf3b7233d1395644cdba9081450086dc9988b1e02512b18ee7850df0",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/connections/20261023T094433Z-3513b448-connections",
+          "assertions": 115,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "server-wire",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "cf91bd5a83a55961ce94b2b0a1f73792f8b0ebe2a5733bef9708b3ad74118ff6",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/server-wire/20261023T094437Z-a8c970dc-server-wire",
+          "assertions": 27,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "layout",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "118547912d32973a4ddf2b5195dc9f240ec0703d12f9e011c9c775a55da43dd9",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/layout/20261023T094439Z-3ac06533-layout",
+          "assertions": 99,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "assertion-error",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "8ab082cea332788ee54cd25700f85509f8b2cc318f9e9e6caed3b8d472375a36",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/assertion-error/20261023T094449Z-dd5cdb63-assertion-error",
+          "assertions": 5,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "timer-error",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "acc7778019dd54902b81aa08dab0672d64079aa15e070293f7ffc76520709242",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/timer-error/20261023T094450Z-00a8ef36-timer-error",
+          "assertions": 4,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "event-error",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "8579ffa6e3dfb2290eca83ffef71466e532e2e3992f373eea329a99919d0f4df",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/event-error/20261023T094456Z-11e2f417-event-error",
+          "assertions": 4,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "wrong-profile",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "8579ffa6e3dfb2290eca83ffef71466e532e2e3992f373eea329a99919d0f4df",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/wrong-profile/20261023T094457Z-d53cd4e1-lowhp",
+          "assertions": 0,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "wrong-candidate",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "8579ffa6e3dfb2290eca83ffef71466e532e2e3992f373eea329a99919d0f4df",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/wrong-candidate/20261023T094457Z-bb70e823-lowhp",
+          "assertions": 0,
+          "normal_shutdown": true,
+          "cleanup": true
+        },
+        {
+          "case": "no-readiness",
+          "candidate": {
+            "version": "2.0.1",
+            "sha256": "092d2e99e94f3ff016b961165e2af250998d03df8c92cbd29bd3d609b31ccbc8",
+            "payload_sha256": "63df58fea373057d3cd7d7338796f9b9dc10202cb027a50508a5fe54a2f57d6c"
+          },
+          "passed": true,
+          "run": "/tmp/duris-pr9-green/no-readiness/20261023T094503Z-1b7e6e27-lowhp",
+          "assertions": 0,
+          "normal_shutdown": true,
+          "cleanup": true
+        }
+      ],
+      "current_review_record": "review-2026-10-23.json",
+      "historical_preintegration_evidence": {
+        "date": "2026-10-22",
+        "base": "eec642f",
+        "candidate": {
+          "version": "1.3.7",
+          "sha256": "75f78b1b67df13425b6ba4da090b44d3b24229638177e75000ee5b944e97cbd3",
+          "payload_sha256": "91cbd38bc5e3a26ca7a5e906a61bf8aa6c72364f9ebfaaae5e1bed99977a8ac1"
+        },
+        "source_sha256": {
+          "src/scripts/ArjUI.lua": "40bc30268148099ec77e123e1ef9636bee23792d888761c188f8f25e673aedc5",
+          "tests/mudlet/fixtures/connections.lua": "738cee5b303fb4ce65f032b2c6efd557a0c527c7d803c263a8f8e92fcd56ba45",
+          "tests/mudlet/fixtures/information.lua": "4766e9e44292519a716c3f55b3c3816c0f16900b140db7336e67aa434208ed3a",
+          "tests/mudlet/fixtures/server-wire.lua": "dbea8814ebcdc945a2a221d0976b20329de9b9014ade993a2cba5ca9934bc61a"
+        },
+        "environment": {
+          "os": "Ubuntu 24.04.4 / WSL2",
+          "mudlet": "5.0.1",
+          "qt": "6.11.1",
+          "lua": "5.1.5",
+          "font": "DejaVu Sans Mono",
+          "display": "Xvfb 96dpi"
+        },
+        "current_runtime": {
+          "scenario": "connections",
+          "run": "/tmp/duris-issue3-navigation-green/20261022T203321Z-07d016d7-connections",
+          "candidate": {
+            "version": "1.3.7",
+            "sha256": "75f78b1b67df13425b6ba4da090b44d3b24229638177e75000ee5b944e97cbd3",
+            "payload_sha256": "91cbd38bc5e3a26ca7a5e906a61bf8aa6c72364f9ebfaaae5e1bed99977a8ac1"
+          },
+          "automated_status": "PASS",
+          "assertions": 115,
+          "coverage": [
+            "Fresh zero heading/speed Contacts override cached Info navigation.",
+            "Info clear followed by empty Contacts remains the no-ship display.",
+            "Populated, partial, empty, replacement and separate text-only sessions; automation state and scrolling."
+          ]
+        },
+        "historical_populated_layout": {
+          "candidate": {
+            "version": "1.3.7",
+            "sha256": "efbf2d0d4524448076d61ab480ef8c00b85f5987060edbc14e7ef3f429e69d0d",
+            "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+          },
+          "source_sha256": {
+            "src/scripts/ArjUI.lua": "60b463a45889c630edc774d0c9801f85c3a48a274b12cb06b623923011d534cb",
+            "tests/mudlet/fixtures/connections.lua": "0b69be4b3205583e12b5aa5fab4e32d77adb0bac8b5e355fd01516f3f9665ae8",
+            "tests/mudlet/fixtures/information.lua": "4766e9e44292519a716c3f55b3c3816c0f16900b140db7336e67aa434208ed3a"
+          },
+          "matrix": {
+            "1366x768": {
+              "run": "/tmp/duris-issue3-final-focused/20261022T200152Z-a3d0382b-connections",
+              "candidate": {
+                "version": "1.3.7",
+                "sha256": "78f6e8b64af7f559b605e13c9e213c33c3e9c728ca3bfe1bb7a51be410f71f2b",
+                "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+              },
+              "automated": "PASS",
+              "assertions": 113
+            },
+            "1280x720": {
+              "run": "/tmp/duris-issue3-final-720/20261022T200318Z-e166883a-connections",
+              "candidate": {
+                "version": "1.3.7",
+                "sha256": "2a65514eed733676d96d0fc2fec5e270a2dd6b6cf4b052341c3aa93c12281116",
+                "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+              },
+              "automated": "PASS",
+              "assertions": 113
+            },
+            "1920x1080": {
+              "run": "/tmp/duris-issue3-final-1080-retry/20261022T200729Z-dbfcc442-connections",
+              "candidate": {
+                "version": "1.3.7",
+                "sha256": "90d85d82b4c6b8d1cc18fafa5c2235c00f53aceb1cbca4970af3382f3d1ac093",
+                "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+              },
+              "automated": "PASS",
+              "assertions": 113
+            },
+            "2732x1536-scale2": {
+              "run": "/tmp/duris-issue3-final-scale2/20261022T200240Z-ec635e49-connections",
+              "candidate": {
+                "version": "1.3.7",
+                "sha256": "9d27d4a05d426ec21eb7eb08bf3855dafcc4e86a487369205e0165385ffe23da",
+                "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+              },
+              "automated": "PASS",
+              "assertions": 113
+            }
+          },
+          "screenshots": {
+            "weapons-720.png": "43412767c2f4514a4c96889109495b63b25608b35318c2f8db31c51a25922f00",
+            "ship-720.png": "3c6269ffb5bfb892fd4438f26124d4ec451d8137a6f5210146c242898b8dc608",
+            "cargo-1366.png": "4755125f5bdaef3a13d293989d574e4424cdf31489eec370fce181a0b5e1d265",
+            "partial-720.png": "0343a5e8b7342f41d851262f5790ba1e7b9a3401057a2e4eba3e59765632ba76"
+          }
+        },
+        "coverage_reuse": "Historical matrix entries identify their original archives and source hashes. They remain populated-layout coverage: review changes only prefer fresh Contacts navigation and gate the empty footer. Current source/package identity and fresh runtime proof are recorded above.",
+        "final_stack_proof": "Final suite, exact-archive compatibility/live qualification and red/green review details are recorded by the dependent evidence PR in review-followup.json and qualification.json.",
+        "limits": [
+          "Mudlet 4.19.1 and physical desktop DPI remain unverified.",
+          "Original size/DPI artifacts are historical populated-layout evidence, not claims that those archives equal the final package."
+        ],
+        "final_suite": {
+          "command": "python3 scripts/mudlet_suite.py --root /tmp/duris-issue3-navigation-suite",
+          "candidate": {
+            "version": "1.3.7",
+            "sha256": "75f78b1b67df13425b6ba4da090b44d3b24229638177e75000ee5b944e97cbd3",
+            "payload_sha256": "91cbd38bc5e3a26ca7a5e906a61bf8aa6c72364f9ebfaaae5e1bed99977a8ac1"
+          },
+          "cases": [
+            {
+              "case": "lowhp",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/lowhp/20261022T203521Z-0022ea37-lowhp",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "vitals",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/vitals/20261022T203517Z-0d1330ff-vitals",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "crowded",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/crowded/20261022T203528Z-7097966a-crowded",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "combat",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/combat/20261022T203528Z-72cb672b-combat",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "chat",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/chat/20261022T203536Z-1c547bfa-chat",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "information",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/information/20261022T203537Z-116369e7-information",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "maps",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/maps/20261022T203547Z-8cb37dc7-maps",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "map-colors",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/map-colors/20261022T203550Z-7f374fb1-map-colors",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "controls",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/controls/20261022T203601Z-1be654b7-controls",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "login",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/login/20261022T203611Z-a6bd8cdc-login",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "text",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/text/20261022T203621Z-5d8adcc1-text",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "lifecycle",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/lifecycle/20261022T203621Z-10215af4-lifecycle",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "connections",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/connections/20261022T203631Z-9e72bd96-connections",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "server-wire",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/server-wire/20261022T203637Z-64f7152e-server-wire",
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "case": "assertion-error",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/assertion-error/20261022T203648Z-7af02b0d-assertion-error",
+              "exit_code": 1,
+              "stderr": ""
+            },
+            {
+              "case": "timer-error",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/timer-error/20261022T203649Z-5a77da65-timer-error",
+              "exit_code": 1,
+              "stderr": ""
+            },
+            {
+              "case": "event-error",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/event-error/20261022T203656Z-e1b96a30-event-error",
+              "exit_code": 1,
+              "stderr": ""
+            },
+            {
+              "case": "wrong-profile",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/wrong-profile/20261022T203656Z-6bd917d8-lowhp",
+              "exit_code": 1,
+              "stderr": ""
+            },
+            {
+              "case": "wrong-candidate",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/wrong-candidate/20261022T203703Z-7d231da8-lowhp",
+              "exit_code": 1,
+              "stderr": ""
+            },
+            {
+              "case": "no-readiness",
+              "passed": true,
+              "run": "/tmp/duris-issue3-navigation-suite/no-readiness/20261022T203708Z-5fe9460c-lowhp",
+              "exit_code": 1,
+              "stderr": ""
+            }
+          ],
+          "controller_revision": "d33a4e64946889233438ed115be2519b3fa6b7df",
+          "controller_unit_checks": 8,
+          "scope": "Client source, fixtures and package equal this core candidate. The local stack uses PR #11 editor readiness; hosted core CI below also passed the core branch itself.",
+          "hosted_core_ci": {
+            "head_sha": "26663f2e656f5ff4c9a73821f72364202426a77e",
+            "checks": [
+              {
+                "name": "Validate release and build",
+                "conclusion": "SUCCESS",
+                "url": "https://github.com/LuminariMUD/duris-client/actions/runs/39850110260/job/120073680600"
+              },
+              {
+                "name": "runtime / Offline behavior (visual review remains manual)",
+                "conclusion": "SUCCESS",
+                "url": "https://github.com/LuminariMUD/duris-client/actions/runs/39850110260/job/120073681363"
+              }
+            ]
+          }
+        }
+      },
+      "limits": [
+        "Offline Mudlet 5.0.1 / Qt 6.11.1 on Linux/WSL; no fresh live check",
+        "Mudlet 4.19.1, physical DPI/input and Windows/macOS remain unverified",
+        "Earlier evidence files retain their historical source/archive identities; this record identifies the integrated review candidate."
+      ]
+    },
+    "limits": [
+      "Offline Mudlet 5.0.1 / Qt 6.11.1 on Linux/WSL; no fresh live check",
+      "Mudlet 4.19.1, physical DPI/input and Windows/macOS remain unverified",
+      "Earlier evidence files retain their historical source/archive identities; this record identifies the integrated review candidate."
+    ],
+    "historical_qualification_manifest": {
+      "date": "2026-10-22",
+      "base": "eec642f",
+      "candidate": {
+        "version": "1.3.7",
+        "sha256": "75f78b1b67df13425b6ba4da090b44d3b24229638177e75000ee5b944e97cbd3",
+        "payload_sha256": "91cbd38bc5e3a26ca7a5e906a61bf8aa6c72364f9ebfaaae5e1bed99977a8ac1"
+      },
+      "source_sha256": {
+        "src/scripts/ArjUI.lua": "40bc30268148099ec77e123e1ef9636bee23792d888761c188f8f25e673aedc5",
+        "tests/mudlet/fixtures/connections.lua": "738cee5b303fb4ce65f032b2c6efd557a0c527c7d803c263a8f8e92fcd56ba45",
+        "tests/mudlet/fixtures/information.lua": "4766e9e44292519a716c3f55b3c3816c0f16900b140db7336e67aa434208ed3a",
+        "tests/mudlet/fixtures/server-wire.lua": "dbea8814ebcdc945a2a221d0976b20329de9b9014ade993a2cba5ca9934bc61a"
+      },
+      "environment": {
+        "os": "Ubuntu 24.04.4 / WSL2",
+        "mudlet": "5.0.1",
+        "qt": "6.11.1",
+        "lua": "5.1.5",
+        "font": "DejaVu Sans Mono",
+        "display": "Xvfb 96dpi"
+      },
+      "current_runtime": {
+        "scenario": "connections",
+        "run": "/tmp/duris-issue3-navigation-green/20261022T203321Z-07d016d7-connections",
+        "candidate": {
+          "version": "1.3.7",
+          "sha256": "75f78b1b67df13425b6ba4da090b44d3b24229638177e75000ee5b944e97cbd3",
+          "payload_sha256": "91cbd38bc5e3a26ca7a5e906a61bf8aa6c72364f9ebfaaae5e1bed99977a8ac1"
+        },
+        "automated_status": "PASS",
+        "assertions": 115,
+        "coverage": [
+          "Fresh zero heading/speed Contacts override cached Info navigation.",
+          "Info clear followed by empty Contacts remains the no-ship display.",
+          "Populated, partial, empty, replacement and separate text-only sessions; automation state and scrolling."
+        ]
+      },
+      "historical_populated_layout": {
+        "candidate": {
+          "version": "1.3.7",
+          "sha256": "efbf2d0d4524448076d61ab480ef8c00b85f5987060edbc14e7ef3f429e69d0d",
+          "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+        },
+        "source_sha256": {
+          "src/scripts/ArjUI.lua": "60b463a45889c630edc774d0c9801f85c3a48a274b12cb06b623923011d534cb",
+          "tests/mudlet/fixtures/connections.lua": "0b69be4b3205583e12b5aa5fab4e32d77adb0bac8b5e355fd01516f3f9665ae8",
+          "tests/mudlet/fixtures/information.lua": "4766e9e44292519a716c3f55b3c3816c0f16900b140db7336e67aa434208ed3a"
+        },
+        "matrix": {
+          "1366x768": {
+            "run": "/tmp/duris-issue3-final-focused/20261022T200152Z-a3d0382b-connections",
+            "candidate": {
+              "version": "1.3.7",
+              "sha256": "78f6e8b64af7f559b605e13c9e213c33c3e9c728ca3bfe1bb7a51be410f71f2b",
+              "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+            },
+            "automated": "PASS",
+            "assertions": 113
+          },
+          "1280x720": {
+            "run": "/tmp/duris-issue3-final-720/20261022T200318Z-e166883a-connections",
+            "candidate": {
+              "version": "1.3.7",
+              "sha256": "2a65514eed733676d96d0fc2fec5e270a2dd6b6cf4b052341c3aa93c12281116",
+              "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+            },
+            "automated": "PASS",
+            "assertions": 113
+          },
+          "1920x1080": {
+            "run": "/tmp/duris-issue3-final-1080-retry/20261022T200729Z-dbfcc442-connections",
+            "candidate": {
+              "version": "1.3.7",
+              "sha256": "90d85d82b4c6b8d1cc18fafa5c2235c00f53aceb1cbca4970af3382f3d1ac093",
+              "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+            },
+            "automated": "PASS",
+            "assertions": 113
+          },
+          "2732x1536-scale2": {
+            "run": "/tmp/duris-issue3-final-scale2/20261022T200240Z-ec635e49-connections",
+            "candidate": {
+              "version": "1.3.7",
+              "sha256": "9d27d4a05d426ec21eb7eb08bf3855dafcc4e86a487369205e0165385ffe23da",
+              "payload_sha256": "edb6c1a552b65f900caa4388bd071ad64d7a1232937fd625a1183af1fa92a2fb"
+            },
+            "automated": "PASS",
+            "assertions": 113
+          }
+        },
+        "screenshots": {
+          "weapons-720.png": "43412767c2f4514a4c96889109495b63b25608b35318c2f8db31c51a25922f00",
+          "ship-720.png": "3c6269ffb5bfb892fd4438f26124d4ec451d8137a6f5210146c242898b8dc608",
+          "cargo-1366.png": "4755125f5bdaef3a13d293989d574e4424cdf31489eec370fce181a0b5e1d265",
+          "partial-720.png": "0343a5e8b7342f41d851262f5790ba1e7b9a3401057a2e4eba3e59765632ba76"
+        }
+      },
+      "coverage_reuse": "Historical matrix entries identify their original archives and source hashes. They remain populated-layout coverage: review changes only prefer fresh Contacts navigation and gate the empty footer. Current source/package identity and fresh runtime proof are recorded above.",
+      "final_stack_proof": "Final suite, exact-archive compatibility/live qualification and red/green review details are recorded by the dependent evidence PR in review-followup.json and qualification.json.",
+      "limits": [
+        "Mudlet 4.19.1 and physical desktop DPI remain unverified.",
+        "Original size/DPI artifacts are historical populated-layout evidence, not claims that those archives equal the final package."
+      ],
+      "final_suite": {
+        "command": "python3 scripts/mudlet_suite.py --root /tmp/duris-issue3-navigation-suite",
+        "candidate": {
+          "version": "1.3.7",
+          "sha256": "75f78b1b67df13425b6ba4da090b44d3b24229638177e75000ee5b944e97cbd3",
+          "payload_sha256": "91cbd38bc5e3a26ca7a5e906a61bf8aa6c72364f9ebfaaae5e1bed99977a8ac1"
+        },
+        "cases": [
+          {
+            "case": "lowhp",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/lowhp/20261022T203521Z-0022ea37-lowhp",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "vitals",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/vitals/20261022T203517Z-0d1330ff-vitals",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "crowded",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/crowded/20261022T203528Z-7097966a-crowded",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "combat",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/combat/20261022T203528Z-72cb672b-combat",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "chat",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/chat/20261022T203536Z-1c547bfa-chat",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "information",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/information/20261022T203537Z-116369e7-information",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "maps",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/maps/20261022T203547Z-8cb37dc7-maps",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "map-colors",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/map-colors/20261022T203550Z-7f374fb1-map-colors",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "controls",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/controls/20261022T203601Z-1be654b7-controls",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "login",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/login/20261022T203611Z-a6bd8cdc-login",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "text",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/text/20261022T203621Z-5d8adcc1-text",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "lifecycle",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/lifecycle/20261022T203621Z-10215af4-lifecycle",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "connections",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/connections/20261022T203631Z-9e72bd96-connections",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "server-wire",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/server-wire/20261022T203637Z-64f7152e-server-wire",
+            "exit_code": 0,
+            "stderr": ""
+          },
+          {
+            "case": "assertion-error",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/assertion-error/20261022T203648Z-7af02b0d-assertion-error",
+            "exit_code": 1,
+            "stderr": ""
+          },
+          {
+            "case": "timer-error",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/timer-error/20261022T203649Z-5a77da65-timer-error",
+            "exit_code": 1,
+            "stderr": ""
+          },
+          {
+            "case": "event-error",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/event-error/20261022T203656Z-e1b96a30-event-error",
+            "exit_code": 1,
+            "stderr": ""
+          },
+          {
+            "case": "wrong-profile",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/wrong-profile/20261022T203656Z-6bd917d8-lowhp",
+            "exit_code": 1,
+            "stderr": ""
+          },
+          {
+            "case": "wrong-candidate",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/wrong-candidate/20261022T203703Z-7d231da8-lowhp",
+            "exit_code": 1,
+            "stderr": ""
+          },
+          {
+            "case": "no-readiness",
+            "passed": true,
+            "run": "/tmp/duris-issue3-navigation-suite/no-readiness/20261022T203708Z-5fe9460c-lowhp",
+            "exit_code": 1,
+            "stderr": ""
+          }
+        ],
+        "controller_revision": "d33a4e64946889233438ed115be2519b3fa6b7df",
+        "controller_unit_checks": 8,
+        "scope": "Client source, fixtures and package equal this core candidate. The local stack uses PR #11 editor readiness; hosted core CI below also passed the core branch itself.",
+        "hosted_core_ci": {
+          "head_sha": "26663f2e656f5ff4c9a73821f72364202426a77e",
+          "checks": [
+            {
+              "name": "Validate release and build",
+              "conclusion": "SUCCESS",
+              "url": "https://github.com/LuminariMUD/duris-client/actions/runs/39850110260/job/120073680600"
+            },
+            {
+              "name": "runtime / Offline behavior (visual review remains manual)",
+              "conclusion": "SUCCESS",
+              "url": "https://github.com/LuminariMUD/duris-client/actions/runs/39850110260/job/120073681363"
+            }
+          ]
+        }
+      },
+      "final_package_followup": "review-followup.json"
+    }
+  },
+  "limits": [
+    "Offline Mudlet 5.0.1 / Qt 6.11.1 on Linux/WSL; no fresh live check",
+    "Mudlet 4.19.1, physical DPI/input and Windows/macOS remain unverified",
+    "Earlier evidence files retain their historical source/archive identities; this record identifies the integrated review candidate."
+  ]
+}

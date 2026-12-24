@@ -12,7 +12,6 @@ ArjMapper = ArjMapper or {}
 -- ============================================================
 
 ArjMapper.config = {
-    apiBase = "https://www.newduris.com/api/wiki/zones/",
 
     wildFontSize = 11,
     wildZoom     = 1.4,
@@ -80,38 +79,34 @@ ArjMapper.ui = {
 ArjMapper.handlers = {}
 
 -- ============================================================
--- DURIS COLOR TABLES
+-- DURIS COLORS IN THE PROFILE'S ANSI PALETTE
 -- ============================================================
 
-ArjMapper.fgRGB = {
-    r = "128,0,0",     R = "255,0,0",
-    g = "0,128,0",     G = "0,255,0",
-    b = "0,0,128",     B = "0,128,255",
-    c = "0,128,128",   C = "0,255,255",
-    m = "128,0,128",   M = "255,0,255",
-    y = "128,128,0",   Y = "255,255,0",
-    w = "192,192,192", W = "255,255,255",
-    L = "96,96,96",    l = "96,96,96",
-}
-
-ArjMapper.bgRGB = {
-    r = "80,0,0",      R = "128,0,0",
-    g = "0,80,0",      G = "0,128,0",
-    b = "0,0,60",      B = "0,0,100",
-    c = "0,60,60",     C = "0,100,100",
-    m = "60,0,60",     M = "100,0,100",
-    y = "60,60,0",     Y = "100,100,0",
-    w = "60,60,60",    W = "100,100,100",
-    L = "32,32,32",    l = "32,32,32",
+-- Use the same profile palette for foregrounds and backgrounds as game text.
+ArjMapper.ansiColors = {
+    l = "ansi_000", L = "ansi_008",
+    r = "ansi_001", R = "ansi_009",
+    g = "ansi_002", G = "ansi_010",
+    y = "ansi_003", Y = "ansi_011",
+    b = "ansi_004", B = "ansi_012",
+    m = "ansi_005", M = "ansi_013",
+    c = "ansi_006", C = "ansi_014",
+    w = "ansi_007", W = "ansi_015",
 }
 
 -- ============================================================
 -- WILDERNESS PARSER
 -- ============================================================
 
-function ArjMapper:parseWildernessMap(rawMap)
-    if not rawMap then return "" end
-    local result = {}
+-- Keep each glyph with its complete color state so clipping never splits a
+-- color code or loses the foreground/background set outside the viewport.
+local function wildernessRows(self, rawMap)
+    -- Resolve at each paint so profile color changes also affect cached maps.
+    local palette = {}
+    for code, name in pairs(self.ansiColors) do
+        palette[code] = table.concat(color_table[name], ",")
+    end
+    local rows, row = {}, {}
     local i, len = 1, #rawMap
     local currentFg, currentBg = nil, nil
 
@@ -132,32 +127,53 @@ function ArjMapper:parseWildernessMap(rawMap)
         local ch = rawMap:sub(i, i)
         if ch == "&" and i < len then
             local nxt = rawMap:sub(i+1, i+1)
-            if nxt == "+" and i + 2 <= len then
-                currentFg = self.fgRGB[rawMap:sub(i+2, i+2)]
+            -- Duris color codes replace the whole attribute, rather than
+            -- independently changing ANSI foreground/background state.
+            if nxt == "+" and palette[rawMap:sub(i+2, i+2)] then
+                currentFg = palette[rawMap:sub(i+2, i+2)]
+                currentBg = nil
                 i = i + 3
-            elseif nxt == "=" and i + 3 <= len then
-                local fgCode = rawMap:sub(i+2, i+2)
-                local bgCode = rawMap:sub(i+3, i+3)
-                if self.fgRGB[fgCode] then currentFg = self.fgRGB[fgCode] end
-                currentBg = self.bgRGB[bgCode]
+            elseif nxt == "-" and palette[rawMap:sub(i+2, i+2)] then
+                currentFg = nil
+                currentBg = palette[rawMap:sub(i+2, i+2)]
+                i = i + 3
+            elseif nxt == "=" and palette[rawMap:sub(i+2, i+2)]
+                    and palette[rawMap:sub(i+3, i+3)] then
+                -- &=XY is background X, foreground Y (AnsiString::ansi).
+                currentBg = palette[rawMap:sub(i+2, i+2)]
+                currentFg = palette[rawMap:sub(i+3, i+3)]
                 i = i + 4
             elseif nxt == "n" or nxt == "N" or nxt == "]" then
-                table.insert(result, "<r>")
                 currentFg, currentBg = nil, nil
                 i = i + 2
             else
+                row[#row + 1] = cellChunk(ch)
                 i = i + 1
             end
-        elseif ch == "\\" and i < len and rawMap:sub(i+1, i+1) == "n" then
-            table.insert(result, "<r>\n")
-            currentFg, currentBg = nil, nil
-            i = i + 2
-        else
-            table.insert(result, cellChunk(ch))
+        elseif ch == "\r" then
             i = i + 1
+        elseif ch == "\n" or rawMap:sub(i, i+1) == "\\n" then
+            rows[#rows + 1], row = row, {}
+            currentFg, currentBg = nil, nil
+            i = i + (ch == "\n" and 1 or 2)
+        else
+            -- Duris sends one UTF-8 character per tile.
+            local glyph = rawMap:match("^.[\128-\191]*", i)
+            row[#row + 1] = cellChunk(glyph)
+            i = i + #glyph
         end
     end
-    return table.concat(result)
+    if #row > 0 then rows[#rows + 1] = row end
+    return rows
+end
+
+-- The legend uses the same color decoder without viewport positioning.
+function ArjMapper:parseWildernessMap(rawMap)
+    local lines = {}
+    for i, row in ipairs(wildernessRows(self, rawMap or "")) do
+        lines[i] = table.concat(row)
+    end
+    return "<r>" .. table.concat(lines, "\n") .. "<r>"
 end
 
 -- ============================================================
@@ -167,11 +183,10 @@ end
 function ArjMapper:isWilderness(roomData)
     if not roomData then return false end
     if not roomData.num or roomData.num == 0 then return true end
+    -- Wilderness exits are booleans; checking any one exit is enough.
     if roomData.exits then
-        for _, dest in pairs(roomData.exits) do
-            if type(dest) == "boolean" then return true end
-            break
-        end
+        local _, dest = next(roomData.exits)
+        if type(dest) == "boolean" then return true end
     end
     return false
 end
@@ -180,6 +195,15 @@ end
 -- UI SETUP
 -- ============================================================
 
+-- The saved WILDERNESS size is the wilderness grid at its normal zoom. Keep the
+-- existing + / − zoom steps and use the same size for drawing and centering.
+function ArjMapper:wildernessFontSize()
+    local configured = ArjUI and ArjUI.panelFontSizes and ArjUI.panelFontSizes.WILDERNESS
+    local normal = self.config.wildFontSize
+    local scale = configured and configured / math.floor(normal * 1.4) or 1
+    return math.max(1, math.floor(normal * self.config.wildZoom * scale))
+end
+
 function ArjMapper:setupUI()
     if not ArjUI or not ArjUI.mapWrap then return false end
 
@@ -187,17 +211,17 @@ function ArjMapper:setupUI()
 
     if self.ui.wildConsole then self.ui.wildConsole:hide() end
     self.ui.wildConsole = Geyser.MiniConsole:new({
-        name = "ArjMapper_Wild_" .. os.time(),
+        name = "ArjMapper_Wild",
         x = 0, y = 0, width = "100%", height = "100%",
     }, ArjUI.mapWrap)
     self.ui.wildConsole:setColor(bg[1], bg[2], bg[3])
-    self.ui.wildConsole:setFontSize(math.floor(self.config.wildFontSize * self.config.wildZoom))
+    self.ui.wildConsole:setFontSize(self:wildernessFontSize())
     self.ui.wildConsole:setFont("Consolas")
     self.ui.wildConsole:hide()
 
     if self.ui.zoneContainer then self.ui.zoneContainer:hide() end
     self.ui.zoneContainer = Geyser.Label:new({
-        name = "ArjMapper_Zone_" .. os.time(),
+        name = "ArjMapper_Zone",
         x = 0, y = 0, width = "100%", height = "100%",
     }, ArjUI.mapWrap)
     -- Add clipping to prevent room labels from rendering outside the container
@@ -208,7 +232,7 @@ function ArjMapper:setupUI()
 
     -- Create hover tooltip label (instant, no delay)
     self.ui.hoverLabel = Geyser.Label:new({
-        name = "ArjMapper_Hover_" .. os.time(),
+        name = "ArjMapper_Hover",
         x = 0, y = 0, width = 200, height = 24,
     }, ArjUI.mapWrap)
     self.ui.hoverLabel:setStyleSheet([[
@@ -223,6 +247,7 @@ function ArjMapper:setupUI()
         }
     ]])
     self.ui.hoverLabel:hide()
+    self.ui.hoverLabel:enableClickthrough()
     self.ui.hoverLabel:raise()
 
     -- Create control buttons
@@ -257,7 +282,7 @@ function ArjMapper:setupControls()
     -- Zoom In button (+)
     if self.ui.zoomIn then self.ui.zoomIn:hide() end
     self.ui.zoomIn = Geyser.Label:new({
-        name = "ArjMapper_ZoomIn_" .. os.time(),
+        name = "ArjMapper_ZoomIn",
         x = "82%", y = "2%",
         width = "8%", height = "8%",
     }, ArjUI.mapWrap)
@@ -272,7 +297,7 @@ function ArjMapper:setupControls()
     -- Zoom Out button (-)
     if self.ui.zoomOut then self.ui.zoomOut:hide() end
     self.ui.zoomOut = Geyser.Label:new({
-        name = "ArjMapper_ZoomOut_" .. os.time(),
+        name = "ArjMapper_ZoomOut",
         x = "91%", y = "2%",
         width = "8%", height = "8%",
     }, ArjUI.mapWrap)
@@ -290,14 +315,15 @@ end
 -- ============================================================
 
 function ArjMapper:zoomIn()
-    if not self.state or not self.config then return end
+    if not self.state or not self.state.enabled or not self.config then return end
     
     -- Don't zoom zone map when in wilderness mode
     if self.state.inWilderness or self.state.lastDisplayMode == "wilderness" then
         -- Wilderness zoom: increase font size
         self.config.wildZoom = math.min(2.0, (self.config.wildZoom or 1.0) + 0.1)
         if self.ui and self.ui.wildConsole then
-            self.ui.wildConsole:setFontSize(math.floor(self.config.wildFontSize * self.config.wildZoom))
+            self.ui.wildConsole:setFontSize(self:wildernessFontSize())
+            self:updateWildernessMap(self.state.lastWildernessMap)
         end
         return
     end
@@ -313,14 +339,15 @@ function ArjMapper:zoomIn()
 end
 
 function ArjMapper:zoomOut()
-    if not self.state or not self.config then return end
+    if not self.state or not self.state.enabled or not self.config then return end
     
     -- Don't zoom zone map when in wilderness mode
     if self.state.inWilderness or self.state.lastDisplayMode == "wilderness" then
         -- Wilderness zoom: decrease font size
         self.config.wildZoom = math.max(0.5, (self.config.wildZoom or 1.0) - 0.1)
         if self.ui and self.ui.wildConsole then
-            self.ui.wildConsole:setFontSize(math.floor(self.config.wildFontSize * self.config.wildZoom))
+            self.ui.wildConsole:setFontSize(self:wildernessFontSize())
+            self:updateWildernessMap(self.state.lastWildernessMap)
         end
         return
     end
@@ -347,25 +374,80 @@ function ArjMapper:showWilderness()
     if self.ui.zoneContainer then self.ui.zoneContainer:hide() end
     if ArjUI and ArjUI.mapper then ArjUI.mapper:hide() end
 
-    self.ui.wildConsole:show()
     self.state.lastDisplayMode = "wilderness"
+    if ArjUI and ArjUI.panelIsVisible and not ArjUI:panelIsVisible("map") then return end
+    self.ui.wildConsole:show()
+end
+
+-- Duris sends 2*n+1 columns. Text look can prepend eleven terminal
+-- spaces to every row, making the width even. Never trim terrain margins.
+local function wildernessIndent(rows, width)
+    if width < 12 or width % 2 ~= 0 then return 0 end
+    for _, row in ipairs(rows) do
+        if #row ~= width then return 0 end
+        for i = 1, 11 do
+            if row[i] ~= " " then return 0 end
+        end
+    end
+    return 11
+end
+
+-- Fit an odd number of whole cells. The leftover pixels are shared by
+-- both sides so the middle tile stays at the viewport midpoint.
+local function wildernessAxis(pixels, cell, count)
+    local radius = math.max(0, math.floor((pixels / cell - 1) / 2))
+    local inset = math.max(0, math.floor((pixels - (2 * radius + 1) * cell) / 2))
+    local offset = radius - math.floor(count / 2)
+    return inset, math.max(0, offset), math.max(0, -offset), 2 * radius + 1
 end
 
 function ArjMapper:updateWildernessMap(mapData)
-    if not self.ui.wildConsole or not mapData or not mapData.map then return end
+    local console = self.ui.wildConsole
+    if not console or type(mapData) ~= "table" or type(mapData.map) ~= "string" then return end
 
-    local parsed = self:parseWildernessMap(mapData.map)
-    local containerH = self.ui.wildConsole:get_height() or 250
-    local fontSize = math.floor(self.config.wildFontSize * self.config.wildZoom)
-    local lineHeight = fontSize + 2
+    self.state.lastWildernessMap = {map=mapData.map}
+    local rows = wildernessRows(self, mapData.map)
+    local width = 0
+    for _, row in ipairs(rows) do width = math.max(width, #row) end
+    local indent = wildernessIndent(rows, width)
+    local cw, ch = calcFontSize(console.name)
+    local wrap = ArjUI.mapWrap
+    local x, left, skipX, cols = wildernessAxis(wrap:get_width(), cw, width - indent)
+    local y, top, skipY, lines = wildernessAxis(wrap:get_height(), ch, #rows)
+    console:move(x, y)
+    -- Leave one pixel of slack for fractional Geyser geometry.
+    console:resize("100%-"..math.max(0, 2*x-1).."px", "100%-"..math.max(0, 2*y-1).."px")
+    setWindowWrap(console.name, cols + 1)
 
-    local lineCount = 0
-    for _ in parsed:gmatch("[^\n]+") do lineCount = lineCount + 1 end
+    local output = {}
+    local prefix = string.rep(" ", left)
+    local first = indent + skipX + 1
+    for i = skipY + 1, math.min(#rows, skipY + lines) do
+        local row = rows[i]
+        output[#output + 1] = prefix .. table.concat(row, "", first, math.min(#row, first + cols - 1))
+    end
+    console:clear()
+    console:decho("<r>" .. string.rep("\n", top) .. table.concat(output, "\n") .. "<r>")
+end
 
-    local vPadding = math.max(0, math.floor((containerH - lineCount * lineHeight) / (lineHeight * 2)))
-
-    self.ui.wildConsole:clear()
-    self.ui.wildConsole:decho(string.rep("\n", vPadding) .. parsed)
+-- Geometry changes redraw only accepted session data; never fetch or query.
+function ArjMapper:refreshViewport()
+    if not self.ui.zoneContainer then return end
+    if self.viewportTimer then killTimer(self.viewportTimer) end
+    self.viewportTimer=tempTimer(.05,function()
+        self.viewportTimer=nil
+        if not self.state.enabled or not ArjUI or not ArjUI.panels or not ArjUI:panelIsVisible("map") then return end
+        if self.ui.hoverLabel then self.ui.hoverLabel:hide() end
+        if self.state.lastDisplayMode=="wilderness" then
+            self.ui.zoneContainer:hide()
+            self.ui.wildConsole:show()
+            if self.state.lastWildernessMap then self:updateWildernessMap(self.state.lastWildernessMap) end
+        else
+            self.ui.wildConsole:hide()
+            self.ui.zoneContainer:show()
+            self:renderZoneMap()
+        end
+    end)
 end
 
 -- ============================================================
@@ -373,7 +455,7 @@ end
 -- ============================================================
 
 function ArjMapper:clearZoneDisplay()
-    for key, label in pairs(self.ui.roomLabels) do
+    for _, label in pairs(self.ui.roomLabels) do
         if type(label) == "table" and label.hide then 
             label:hide() 
         end
@@ -386,13 +468,18 @@ end
 -- ============================================================
 
 function ArjMapper:showZoneMap()
+    if self.state.lastWildernessMap and self.ui.wildConsole then
+        self.ui.wildConsole:clear()
+    end
+    self.state.lastWildernessMap=nil
     if not self.ui.zoneContainer and not self:setupUI() then return end
 
     if self.ui.wildConsole then self.ui.wildConsole:hide() end
     if ArjUI and ArjUI.mapper then ArjUI.mapper:hide() end
 
-    self.ui.zoneContainer:show()
     self.state.lastDisplayMode = "zone"
+    if ArjUI and ArjUI.panelIsVisible and not ArjUI:panelIsVisible("map") then return end
+    self.ui.zoneContainer:show()
 
     self:renderZoneMap()
 end
@@ -448,19 +535,9 @@ function ArjMapper:computeZoneLayout(zoneId)
         southwest = { -1, -1,  0 },
     }
     
-    -- Opposite directions for loop closure
-    local opposite = {
-        north = "south", south = "north",
-        east = "west", west = "east",
-        up = "down", down = "up",
-        northeast = "southwest", southwest = "northeast",
-        northwest = "southeast", southeast = "northwest",
-    }
-
     local occupied = {}
     local function gridKey(x, y, z) return x .. "," .. y .. "," .. z end
     local function isOccupied(x, y, z) return occupied[gridKey(x, y, z)] ~= nil end
-    local function getOccupant(x, y, z) return occupied[gridKey(x, y, z)] end
     local function occupy(x, y, z, id) occupied[gridKey(x, y, z)] = id end
 
     -- Check if placing at (tx, ty) would close a loop with an already-placed neighbor
@@ -682,7 +759,7 @@ function ArjMapper:getLabel(key, x, y, w, h, tooltip, roomId)
     local label = self.ui.roomLabels[key]
     if not label then
         label = Geyser.Label:new({
-            name = "Arj_" .. key .. "_" .. os.time(),
+            name = "Arj_" .. key,
             x = x, y = y,
             width = w, height = h,
         }, self.ui.zoneContainer)
@@ -697,8 +774,11 @@ function ArjMapper:getLabel(key, x, y, w, h, tooltip, roomId)
         label:setOnEnter(function()
             if ArjMapper.ui.hoverLabel then
                 ArjMapper.ui.hoverLabel:echo("<center>" .. tooltip .. "</center>")
-                -- Position above the room, centered
-                local labelX = x - 80 + w/2  -- center the 200px wide hover label
+                -- Keep tooltips inside the map at narrow window sizes.
+                local mapWidth = ArjUI.mapWrap:get_width()
+                local tooltipWidth = math.min(200, math.max(1, mapWidth - 4))
+                ArjMapper.ui.hoverLabel:resize(tooltipWidth, 24)
+                local labelX = math.max(2, math.min(x + w/2 - tooltipWidth/2, mapWidth - tooltipWidth - 2))
                 local labelY = y - 28  -- above the room
                 if labelY < 0 then labelY = y + h + 4 end  -- below if too high
                 ArjMapper.ui.hoverLabel:move(labelX, labelY)
@@ -711,6 +791,9 @@ function ArjMapper:getLabel(key, x, y, w, h, tooltip, roomId)
                 ArjMapper.ui.hoverLabel:hide()
             end
         end)
+    else
+        -- Player dots and exit decorations must not intercept room hover.
+        label:enableClickthrough()
     end
     
     return label
@@ -719,16 +802,32 @@ end
 -- ============================================================
 
 function ArjMapper:renderZoneMap()
+    if ArjUI and ArjUI.panelIsVisible and not ArjUI:panelIsVisible("map") then return end
     if not self.ui.zoneContainer then return end
     
-    -- Throttle: don't re-render more than 4x per second
-    local now = os.clock()
-    if now - (self.state.lastRenderTime or 0) < 0.25 then return end
+    -- Coalesce rapid updates using wall time, retaining the final update.
+    -- os.clock() measures CPU time and can leave an idle client's map stale.
+    local now = getEpoch()
+    if now - (self.state.lastRenderTime or 0) < 0.25 then
+        if not self.renderTimer then
+            self.renderTimer = tempTimer(0.25, function()
+                self.renderTimer = nil
+                if self.state.enabled then self:renderZoneMap() end
+            end)
+        end
+        return
+    end
     self.state.lastRenderTime = now
 
     local zoneId = self.state.currentZone
     local currentRoom = self.state.currentRoom
     local data = self.state.zoneData[zoneId]
+
+    if self.state.lastZoneId ~= zoneId then
+        self:clearZoneDisplay()
+        self.state.lastZoneId = zoneId
+    end
+    self.ui.zoneContainer:echo("")
 
     if not data or not data.nodes or #data.nodes == 0 then
         self.ui.zoneContainer:echo([[
@@ -742,11 +841,6 @@ function ArjMapper:renderZoneMap()
             <center><br/><br/><font color='#888' size='4'>Layout failed</font></center>
         ]])
         return
-    end
-
-    if self.state.lastZoneId ~= zoneId then
-        self:clearZoneDisplay()
-        self.state.lastZoneId = zoneId
     end
 
     -- Find player
@@ -763,6 +857,11 @@ function ArjMapper:renderZoneMap()
         end
     end
     
+    if not playerNode and ArjUI.mapOrigin ~= ArjUI.webOrigin then
+        self:clearZoneDisplay()
+        self.ui.zoneContainer:echo("<center><br/><br/><font color='#888'>Room missing<br/>from this map</font></center>")
+        return
+    end
     self.state.currentZ = playerGZ
 
     local containerW = self.ui.zoneContainer:get_width() or 250
@@ -780,7 +879,6 @@ function ArjMapper:renderZoneMap()
 
     local colors = self.config.colors
     local activeLabels = {}
-    local rc = colors.roomColor
     
     -- Get doors for current room from state
     local currentRoomDoors = self.state.roomDoors[currentRoom] or {}
@@ -1042,49 +1140,102 @@ end
 -- FETCH ZONE DATA
 -- ============================================================
 
+local function validZoneData(data)
+    if type(data) ~= "table" or type(data.nodes) ~= "table" or type(data.edges) ~= "table" then return false end
+    local ids = {}
+    for _, node in ipairs(data.nodes) do
+        if type(node) ~= "table" or type(node.id) ~= "number" or ids[node.id] then return false end
+        if node.name ~= nil and type(node.name) ~= "string" then return false end
+        if node.label ~= nil and type(node.label) ~= "string" then return false end
+        ids[node.id] = true
+    end
+    for _, edge in ipairs(data.edges) do
+        if type(edge) ~= "table" or type(edge.from) ~= "number" or type(edge.to) ~= "number" or type(edge.direction) ~= "string" then return false end
+    end
+    return true
+end
+
+function ArjMapper:cancelZoneRequests()
+    for _, request in pairs(self.requests or {}) do request.finish() end
+    self.requests = {}
+end
+
+function ArjMapper:invalidateZoneData()
+    self:cancelZoneRequests()
+    self.state.zoneData = {}
+    self.state.lastZoneId = nil
+end
+
 function ArjMapper:fetchZoneData(zoneId, callback)
-    if not zoneId then return end
+    if not zoneId or not ArjUI.mapOrigin then return end
 
     if self.state.zoneData[zoneId] then
         if callback then callback(self.state.zoneData[zoneId]) end
         return
     end
 
-    local url = self.config.apiBase .. tostring(zoneId) .. "/map-data"
-    local tempFile = getMudletHomeDir() .. "/arjmapper_zone_" .. zoneId .. ".json"
+    self.requests = self.requests or {}
+    if self.requests[zoneId] then return end
+    self.requestSerial = (self.requestSerial or 0) + 1
 
-    local handlerId, errorId
+    local url = ArjUI.mapOrigin .. "/api/wiki/zones/" .. tostring(zoneId) .. "/map-data"
+    -- Mudlet opens the destination after the HTTP reply arrives. Removing the
+    -- private directory at timeout or cancellation prevents a later file write.
+    local downloadDir = string.format("%s/arjmapper-map-%.0f-%d", getMudletHomeDir(), getEpoch() * 1000, self.requestSerial)
+    if not lfs.mkdir(downloadDir) then
+        self:out("<yellow>[Mapper]<reset> Could not create a zone download directory\n")
+        return
+    end
+    local tempFile = downloadDir .. "/map.json"
+    local request = {}
+    self.requests[zoneId] = request
+    function request.finish()
+        if request.done then return end
+        request.done = true
+        if request.success then killAnonymousEventHandler(request.success) end
+        if request.failure then killAnonymousEventHandler(request.failure) end
+        if request.timeout then killTimer(request.timeout) end
+        if self.requests[zoneId] == request then self.requests[zoneId] = nil end
+        os.remove(tempFile)
+        lfs.rmdir(downloadDir)
+    end
 
-    handlerId = registerAnonymousEventHandler("sysDownloadDone", function(event, filename)
-        if filename == tempFile then
-            local file = io.open(filename, "r")
-            if file then
-                local content = file:read("*a")
-                file:close()
-                local ok, data = pcall(yajl.to_value, content)
-                if ok and data then
-                    self.state.zoneData[zoneId] = data
-                    self:out(string.format("<green>[Mapper]<reset> Zone %s: %d rooms\n",
-                        tostring(zoneId), #(data.nodes or {})))
-                    
-                    if callback then callback(data) end
-                end
-                os.remove(filename)
-            end
-            killAnonymousEventHandler(handlerId)
-            if errorId then killAnonymousEventHandler(errorId) end
+    request.success = registerAnonymousEventHandler("sysDownloadDone", function(_, filename)
+        if filename ~= tempFile or self.requests[zoneId] ~= request then return end
+        local data
+        local file = io.open(filename, "r")
+        if file then
+            local content = file:read("*a")
+            file:close()
+            local ok, decoded = pcall(yajl.to_value, content)
+            if ok and validZoneData(decoded) then data = decoded end
+        end
+        request.finish()
+        if not data then
+            self:out("<yellow>[Mapper]<reset> Invalid zone map response\n")
+            return
+        end
+        self.state.zoneData[zoneId] = data
+        self:out(string.format("<green>[Mapper]<reset> Zone %s: %d rooms\n", tostring(zoneId), #data.nodes))
+        -- Cache delayed replies, but only paint the active, unpaused zone.
+        if callback and self.state.enabled and self.state.currentZone == zoneId and not self.state.inWilderness then
+            callback(data)
         end
     end)
 
-    errorId = registerAnonymousEventHandler("sysDownloadError", function(event, err, filename)
-        if filename == tempFile then
-            self:out("<yellow>[Mapper]<reset> Zone fetch failed\n")
-            killAnonymousEventHandler(handlerId)
-            killAnonymousEventHandler(errorId)
-        end
+    local function fail(message)
+        if self.requests[zoneId] ~= request then return end
+        request.finish()
+        self:out(message)
+    end
+    request.failure = registerAnonymousEventHandler("sysDownloadError", function(_, _, filename)
+        if filename == tempFile then fail("<yellow>[Mapper]<reset> Zone fetch failed\n") end
     end)
-
-    downloadFile(tempFile, url)
+    request.timeout = tempTimer(15, function()
+        fail("<yellow>[Mapper]<reset> Zone fetch timed out; move or look to retry\n")
+    end)
+    local ok = downloadFile(tempFile, url)
+    if not ok then request.finish() end
 end
 
 -- ============================================================
@@ -1095,15 +1246,8 @@ end
 function ArjMapper:parseDoorsFromGMCP(roomData)
     local doors = {}
     
-    if roomData and roomData.exits then
-        -- The exits might be in format { "North", "South#", "East" }
-        -- or { north = 123, south = 456 }
-        -- We need to check the raw GMCP data
-        
-        -- Check if we have the raw exit string from somewhere
-        -- For now, we'll store this per-room as we visit
-    end
-    
+    -- Door markers are not available from Room.Info exits yet
+    -- ({ "North", "South#" } or { north = 123 }); nothing is detected.
     return doors
 end
 
@@ -1136,33 +1280,37 @@ function ArjMapper:processRoom(roomData)
     self.state.currentCoords = roomData.coords
     self.state.visitedRooms[roomId] = true
     
-    -- Parse doors from exits
-    -- GMCP might have: { ["East #"] = 123 } or { east = 123 } with separate door info
-    -- The # indicates a door
     local doors = {}
-    if roomData.exits then
-        for exitKey, dest in pairs(roomData.exits) do
-            local keyStr = tostring(exitKey):lower()
-            
-            -- Check if the key contains # (door marker)
-            if keyStr:match("#") then
-                -- Extract direction by removing # and extra spaces
-                local cleanDir = keyStr:gsub("#", ""):gsub("%s+", "")
-                doors[cleanDir] = true
-                
-                if self.config.debug then
-                    self:out(string.format("<dim_gray>[Door] Found door: '%s' -> '%s'<reset>\n", keyStr, cleanDir))
-                end
-            end
+    local directions = {n="north", e="east", s="south", w="west", u="up", d="down",
+      ne="northeast", nw="northwest", se="southeast", sw="southwest"}
+    -- Older payloads used a trailing #; explicit door state takes precedence.
+    for dir in pairs(roomData.exits or {}) do
+        if dir:find("#", 1, true) then
+            local key = dir:lower():gsub("#", ""):gsub("%s+", "")
+            doors[directions[key] or key] = true
+        end
+    end
+    for dir, door in pairs(roomData.doors or {}) do
+        if type(door) == "table" then
+            doors[directions[dir] or dir] = door.closed == true
         end
     end
     self.state.roomDoors[roomId] = doors
 
     if zoneId and not self.state.zoneData[zoneId] then
+        -- Retire the previous zone/wilderness while a new map is unavailable.
+        self:showZoneMap()
         self:fetchZoneData(zoneId, function() self:showZoneMap() end)
     else
         self:showZoneMap()
     end
+end
+
+function ArjMapper:reloadZone()
+    local zoneId = self.state.currentZone
+    if not self.state.enabled or not zoneId or self.state.inWilderness then return end
+    self:showZoneMap()
+    self:fetchZoneData(zoneId, function() self:showZoneMap() end)
 end
 
 function ArjMapper:processWildernessMap(mapData)
@@ -1179,27 +1327,83 @@ function ArjMapper:setupHandlers()
     self.handlers = {}
 
     table.insert(self.handlers, registerAnonymousEventHandler("gmcp.Room.Info", function()
-        if gmcp and gmcp.Room and gmcp.Room.Info then
+        if not ArjUI:atAccountMenu() and gmcp and gmcp.Room and gmcp.Room.Info then
             ArjMapper:processRoom(gmcp.Room.Info)
         end
     end))
 
     table.insert(self.handlers, registerAnonymousEventHandler("gmcp.Room.Map", function()
-        if gmcp and gmcp.Room and gmcp.Room.Map then
+        if ArjUI.rustRoster and ArjUI.rosterSelection then ArjUI.entryMap=true end
+        if not ArjUI:atAccountMenu() and gmcp and gmcp.Room and gmcp.Room.Map then
             ArjMapper:processWildernessMap(gmcp.Room.Map)
         end
     end))
 end
 
 -- ============================================================
+-- WILDERNESS LEGEND (mapper legend)
+-- ============================================================
+-- The server's default glyphs (Duris src/world/map.c sector_symbol[]), with
+-- their colour codes, rendered through the same parser and profile palette as
+-- the map. Players who choose other glyphs with the game's `glyphs` command
+-- will see those on the map instead.
+ArjMapper.LEGEND = {
+    { "Terrain", {
+        { "&=wl^", "town" }, { "&+L+", "road" }, { "&+g.", "field" }, { "&+g*", "forest" },
+        { "&=lg*", "snowy forest" }, { "&+y^", "hills" }, { "&+yM", "mountains" }, { "&=yY.", "desert" },
+        { "&+W.", "tundra" }, { "&=mL*", "swamp" }, { "&=cwr", "shallows" }, { "&=bB ", "deep water" },
+        { "&=rR ", "lava, fire" } } },
+    { "Underdark", {
+        { "&=mL.", "wilds" }, { "&=wl*", "city" }, { "&+m.", "inside" }, { "&+LM", "mountains" },
+        { "&=rL*", "slime" }, { "&+M,", "low ceiling" }, { "&+Mo", "mushrooms" } } },
+    { "Places", {
+        { "&=wL#", "castle wall" }, { "&=wB^", "castle gate" }, { "&+rO", "castle" }, { "&+C#", "building" },
+        { "&+MO", "portal" }, { "&+CG", "guildhall" }, { "&+Ym", "mine" }, { "&+ym", "gem mine" } } },
+    { "Beings", {
+        { "&+W@", "you" }, { "&=LGP", "group" }, { "&=LYP", "good player" }, { "&=LRP", "evil player" },
+        { "&=LWP", "player" }, { "&=LBM", "mob" }, { "&=LRD", "dragon" }, { "&=LWW", "witch" } } },
+    { "Ships", {
+        { "&+W^>v<", "your ship" }, { "&+YS", "good" }, { "&+RS", "evil" }, { "&+LS", "undead" },
+        { "&+MS", "neutral" }, { "&+WS", "other" }, { "&+WF", "ferry" }, { "&=bLo", "cargo" } } },
+    { "Marks", {
+        { "&+rC", "corpse" }, { "&+Y.", "tracks" }, { "&+R.", "blood" }, { "&+r.", "old blood" },
+        { "&+LD", "magic dark" }, { "&+WL", "magic light" }, { "&=LYF", "CTF flag" } } },
+    { "Resources", {
+        { "&+Wo", "stone" }, { "&+Gt", "timber" }, { "&+Yf", "flax" }, { "&+Cw", "spring" },
+        { "&+wo", "UD ore" }, { "&+mm", "UD fungus" }, { "&+mf", "UD silk" }, { "&+cw", "UD pool" } } },
+}
+
+-- decho lines for the legend, one category per line.
+function ArjMapper:legendLines()
+    local lines = {}
+    for _, group in ipairs(self.LEGEND) do
+        local cells = {}
+        for _, entry in ipairs(group[2]) do
+            cells[#cells + 1] = self:parseWildernessMap(entry[1]) .. " " .. entry[2]
+        end
+        lines[#lines + 1] = string.format("<200,170,110>%-10s<r>", group[1]) .. table.concat(cells, "  ")
+    end
+    return lines
+end
+
+function ArjMapper:showLegend()
+    local function put(text) self:out(text, decho) end
+    put("\n<200,170,110>== Wilderness map legend (server defaults) ==<r>\n")
+    for _, line in ipairs(self:legendLines()) do put(line .. "\n") end
+    put("<128,128,128>Your own choices from the game's 'glyphs' command replace these on the map.<r>\n")
+end
+
+-- ============================================================
 -- UTILITY
 -- ============================================================
 
-function ArjMapper:out(text)
+function ArjMapper:out(text, write)
+    write = write or cecho
     if ArjUI and ArjUI.console then
-        ArjUI.console:cecho(text)
+        ArjUI:mirrorMain()
+        ArjUI:appendOutput(write, text)
     else
-        cecho(text)
+        write(text)
     end
 end
 
@@ -1214,8 +1418,13 @@ function ArjMapper:setupAliases()
         local cmd = (matches[2] or ""):lower()
 
         if cmd == "on" then
+            local resuming = not ArjMapper.state.enabled
             ArjMapper.state.enabled = true
             ArjMapper:out("<green>[Mapper]<reset> Enabled\n")
+            if resuming then
+                ArjUI:applyPanelFont("WILDERNESS")
+                if ArjMapper.state.lastDisplayMode == "zone" then ArjMapper:reloadZone() end
+            end
 
         elseif cmd == "off" then
             ArjMapper.state.enabled = false
@@ -1268,9 +1477,11 @@ function ArjMapper:setupAliases()
         elseif cmd == "status" then
             ArjMapper:showStatus()
 
+        elseif cmd == "legend" then
+            ArjMapper:showLegend()
+
         elseif cmd == "reload" then
-            ArjMapper.state.zoneData = {}
-            ArjMapper.state.lastZoneId = nil
+            ArjMapper:invalidateZoneData()
             ArjMapper:clearZoneDisplay()
             ArjMapper:out("<cyan>[Mapper]<reset> Cache cleared\n")
 
@@ -1286,7 +1497,7 @@ function ArjMapper:setupAliases()
 
         else
             ArjMapper:out("<cyan>[Mapper v1.0]<reset>\n")
-            ArjMapper:out("  on | off | status | reload | debug\n")
+            ArjMapper:out("  on | off | status | reload | debug | legend\n")
             ArjMapper:out("  size <8-20> - room size\n")
             ArjMapper:out("\n")
             ArjMapper:out("  <90,170,255>▲<reset>=Up  <90,210,130>▼<reset>=Down  <255,70,70>●<reset>=You\n")
@@ -1295,14 +1506,15 @@ function ArjMapper:setupAliases()
     end)
     
     -- Alias to reload/refresh map layout
-    tempAlias("^/mapreload$", function()
-        ArjMapper.state.zoneData = {}
+    self.reloadAlias = tempAlias("^/mapreload$", function()
+        ArjMapper:invalidateZoneData()
         ArjMapper:clearZoneDisplay()
         ArjMapper:out("<cyan>[Mapper]<reset> Cache cleared. Move or 'look' to reload.\n")
     end)
 end
 
 function ArjMapper:showStatus()
+    self:out(ArjUI:gameStatus() .. "\n")
     self:out("\n<cyan>══ ArjMapper v1.0 ══<reset>\n")
     self:out(string.format("  Mode: %s\n",
         self.state.inWilderness and "<yellow>Wild<reset>" or "<green>Zone<reset>"))
@@ -1325,23 +1537,48 @@ end
 -- ============================================================
 
 function ArjMapper:kill()
+    if self.viewportTimer then killTimer(self.viewportTimer); self.viewportTimer=nil end
+    if self.initTimer then killTimer(self.initTimer); self.initTimer = nil end
+    if self.renderTimer then killTimer(self.renderTimer); self.renderTimer = nil end
+    self:cancelZoneRequests()
     for _, h in ipairs(self.handlers) do killAnonymousEventHandler(h) end
     self.handlers = {}
-    if self.alias then killAlias(self.alias) end
+    if self.alias then killAlias(self.alias); self.alias = nil end
+    if self.reloadAlias then killAlias(self.reloadAlias); self.reloadAlias = nil end
     self:clearZoneDisplay()
-    if self.ui.wildConsole then self.ui.wildConsole:hide() end
-    if self.ui.zoneContainer then self.ui.zoneContainer:hide() end
+    for _, widget in pairs(self.ui) do
+        if type(widget) == "table" and widget.hide then
+            if widget.delete then widget:delete() else widget:hide() end
+        end
+    end
+    self.ui = { roomLabels = {} }
+end
+
+function ArjMapper:resetSession()
+    if self.viewportTimer then killTimer(self.viewportTimer); self.viewportTimer=nil end
+    self.state.lastWildernessMap=nil
+    if self.renderTimer then killTimer(self.renderTimer); self.renderTimer = nil end
+    self:cancelZoneRequests()
+    self.state.currentRoom, self.state.currentZone, self.state.currentCoords = nil, nil, nil
+    self.state.inWilderness = false
+    self.state.roomDoors, self.state.visitedRooms = {}, {}
+    self:clearZoneDisplay()
+    if self.ui.wildConsole then self.ui.wildConsole:clear(); self.ui.wildConsole:hide() end
+    self:showZoneMap()
 end
 
 function ArjMapper:init()
     self:kill()
 
-    -- Delay banner and UI setup until ArjUI is ready
-    tempTimer(0.5, function()
+    -- ArjUI builds mapWrap before this script runs. Install the console
+    -- before subscribing so an early Room.Map survives the delayed banner.
+    self.state.lastDisplayMode = nil
+    self:setupUI()
+    self.initTimer = tempTimer(0.5, function()
+        self.initTimer = nil
         ArjMapper:out("\n<green>══ ArjMapper v1.0 ══<reset>\n")
         ArjMapper:out("  <dim_gray>Type 'mapper' for help<reset>\n")
         ArjMapper:out("<green>════════════════════<reset>\n\n")
-        ArjMapper:setupUI()
     end)
 
     self:setupHandlers()

@@ -1,8 +1,7 @@
 -- ArjAuto (Mudlet 4.19.1)
--- Automation and utility aliases for New Duris, adapted from the community
--- "lielz scripts" collection (2015-2024). Every automatic behaviour is OFF
--- until switched on with `auto <name> on`; the setting is remembered.
--- Type `auto` for help.
+-- Automation and utility aliases for Duris, adapted from the community
+-- "lielz scripts" collection (2015-2024). Auto-stand is on by default.
+-- Change saved toggles with `auto <name> on|off`. Type `auto` for help.
 
 ArjAuto = ArjAuto or {}
 ArjAuto.triggers = ArjAuto.triggers or {}
@@ -15,7 +14,7 @@ ArjAuto.timers = ArjAuto.timers or {}
 -- ============================================================
 
 ArjAuto.toggleDefaults = {
-  autoStand   = false, -- stand up after being knocked down, and when mem/pray finishes
+  autoStand   = true,  -- stand up after being knocked down, and when mem/pray finishes
   autoGroup   = false, -- 'group <name>' when someone gives you consent
   autoRescue  = false, -- rescue people on your rescue list when they are attacked
   autoAssist  = false, -- assist a group member who gets attacked while you are idle
@@ -39,7 +38,7 @@ ArjAuto.varDefaults = {
   contactsInterval = "2", rollThreshold = "20.5",
 }
 
-function ArjAuto:path() return getMudletHomeDir() .. "/arjauto.json" end
+function ArjAuto:path() return ArjUI:gameFile("arjauto") end
 
 function ArjAuto:load()
   self.settings = {}
@@ -49,16 +48,13 @@ function ArjAuto:load()
   self.rescueList = {}
   self.bidScores = {}
   self.loginCommands = {}
-  local f = io.open(self:path(), "r")
-  if not f then return end
-  local content = f:read("*a")
-  f:close()
-  local ok, data = pcall(yajl.to_value, content)
-  if not ok or type(data) ~= "table" then return end
-  for k, v in pairs(data.settings or {}) do
+  local path=self:path()
+  local data=path and ArjUI:readProfileJSON(path)
+  if not data then return end
+  for k, v in pairs(type(data.settings)=="table" and data.settings or {}) do
     if self.toggleDefaults[k] ~= nil then self.settings[k] = (v == true) end
   end
-  for k, v in pairs(data.vars or {}) do
+  for k, v in pairs(type(data.vars)=="table" and data.vars or {}) do
     if self.varDefaults[k] ~= nil then self.vars[k] = tostring(v) end
   end
   if type(data.rescueList) == "table" then self.rescueList = data.rescueList end
@@ -67,13 +63,12 @@ function ArjAuto:load()
 end
 
 function ArjAuto:save()
-  local ok, json = pcall(yajl.to_string, {
+  local path=self:path()
+  if not path then ArjUI:note("Select a game with ui game before saving automation."); return false end
+  return ArjUI:writeProfileJSON(path,{
     settings = self.settings, vars = self.vars, rescueList = self.rescueList,
     bidScores = self.bidScores, loginCommands = self.loginCommands,
-  })
-  if not ok then return end
-  local f = io.open(self:path(), "w")
-  if f then f:write(json); f:close() end
+  },"automation settings and bid scores (changes remain in this session)")
 end
 
 -- ============================================================
@@ -128,8 +123,12 @@ local function firstWord(s)
   return (tostring(s or ""):match("^(%S+)") or "")
 end
 
-local function addTrigger(pattern, fn)
-  local id = tempRegexTrigger(pattern, fn)
+local function addTrigger(pattern, fn, chargen)
+  local id = tempRegexTrigger(pattern, function()
+    if chargen then
+      if ArjUI.game=="sbs" then fn() end
+    elseif ArjUI.game and not ArjUI:atAccountMenu() then fn() end
+  end)
   table.insert(ArjAuto.triggers, id)
   return id
 end
@@ -161,6 +160,8 @@ end
 -- ============================================================
 
 function ArjAuto:kill()
+  for id in pairs(self.pendingTimers or {}) do killTimer(id) end
+  self.pendingTimers = {}
   for _, id in ipairs(self.triggers) do pcall(function() killTrigger(id) end) end
   for _, id in ipairs(self.aliases) do pcall(function() killAlias(id) end) end
   for _, id in ipairs(self.keys) do pcall(function() killKey(id) end) end
@@ -168,6 +169,33 @@ function ArjAuto:kill()
   self.triggers, self.aliases, self.keys, self.timers = {}, {}, {}, {}
   for _, h in ipairs(self.handlers or {}) do pcall(function() killAnonymousEventHandler(h) end) end
   self.handlers = {}
+end
+
+function ArjAuto:cancelActions()
+  for id in pairs(self.pendingTimers or {}) do killTimer(id) end
+  for _, id in pairs(self.timers or {}) do killTimer(id) end
+  self.pendingTimers, self.timers = {}, {}
+  self.rescueLocked, self.fleeStabArmed, self.contactsWanted = false, false, false
+  self.rebash = {generic=false, target=false, inLag=false}
+end
+
+function ArjAuto:resetSession()
+  self:cancelActions()
+  self.idString=nil
+  self.epic={completed={},canReport=false}
+  self.roll={score=0,count=0,best=0}
+  self.split = { bids = {}, dice = {}, pending = 0, caught = 0, result = 0, spend = false }
+end
+
+function ArjAuto:after(delay, callback)
+  self.pendingTimers = self.pendingTimers or {}
+  local id
+  id = tempTimer(delay, function()
+    self.pendingTimers[id] = nil
+    callback()
+  end)
+  self.pendingTimers[id] = true
+  return id
 end
 
 function ArjAuto:init()
@@ -201,15 +229,15 @@ function ArjAuto:setupCombatTriggers()
   -- Auto stand: knocked down or finished memming/praying
   local standPatterns = {
     "^As (.*?) avoids your bash, you topple over and fall to the ground\\.$",
-    "In your haste to slam people around, you slip and fall!",
+    "^In your haste to slam people around, you slip and fall!$",
     "^Unfortunately\\. (.*?) grabs your leg and yanks you down to the ground!$",
-    "You manage with complete incompetence to throw yourself head first into the ground!",
-    "avoids your maul, and you become FURIOUS when you hit the ground!",
+    "^You manage with complete incompetence to throw yourself head first into the ground!$",
+    "^You growl as .+ avoids your maul, and you become FURIOUS when you hit the ground!$",
     "^You are knocked to the ground",
-    "You stagger and fall to your knees!",
-    "The powerful sweep sends you crashing to the ground!",
-    "The wave slams into you, knocking you off your feet!",
-    "mighty kick sends you crashing",
+    "^You stagger and fall to your knees!$",
+    "^The powerful sweep sends you crashing to the ground!!?$",
+    "^The wave slams into you, knocking you off your feet!$",
+    "^.+ mighty kick sends you crashing into the wall!$",
     "^You slam up against (.+)$",
     "^Your prayers are complete\\.$",
     "^Your studies are complete\\.$",
@@ -234,7 +262,7 @@ function ArjAuto:setupCombatTriggers()
   -- Auto rage (berserker)
   addTrigger("^You feel yourself return to normal as your rage abates\\.$", function()
     if on("autoRage") and inCombat() then
-      tempTimer(3, function() if on("autoRage") and inCombat() then send("rage", false) end end)
+      ArjAuto:after(3, function() if on("autoRage") and inCombat() then send("rage", false) end end)
     end
   end)
 
@@ -274,7 +302,7 @@ function ArjAuto:setupCombatTriggers()
     ArjAuto.fleeStabArmed = false
     local back = opposite[matches[2]]
     if back and var("target") then
-      send(back, false)
+      ArjUI:sendSilent(back)
       send("backstab " .. var("target"), false)
     end
   end)
@@ -370,7 +398,7 @@ function ArjAuto:setupGroupTriggers()
     send("rescue " .. victim, false)
     ArjAuto.rescueLocked = true
     -- Safety net: unlock after 6 s even if no response line matched
-    tempTimer(6, function() ArjAuto.rescueLocked = false end)
+    ArjAuto:after(6, function() ArjAuto.rescueLocked = false end)
   end
   local hitVerbs = "(?:punch|slash|pierce|bludgeon|maul|claw|whip|pound|crush)"
   local rescuePatterns = {
@@ -387,7 +415,7 @@ function ArjAuto:setupGroupTriggers()
   end
   local function unlock(delay, why)
     if delay > 0 then
-      tempTimer(delay, function() ArjAuto.rescueLocked = false end)
+      ArjAuto:after(delay, function() ArjAuto.rescueLocked = false end)
     else
       ArjAuto.rescueLocked = false
     end
@@ -406,7 +434,7 @@ function ArjAuto:setupGroupTriggers()
     if isGroupMember(attacker) and not isGroupMember(firstWord(victim)) then
       send("assist " .. attacker, false)
       ArjAuto.assistLocked = true
-      tempTimer(2, function() ArjAuto.assistLocked = false end)
+      ArjAuto:after(2, function() ArjAuto.assistLocked = false end)
     end
   end)
 end
@@ -448,11 +476,16 @@ function ArjAuto:targetContact()
   local s = self:shipState()
   if not s.target then return nil end
   local list = s.contacts
-  if type(list) ~= "table" or #list == 0 then list = s.textContacts end
+  if type(list) ~= "table" then list = s.textContacts end
+  local found, ambiguous
   for _, c in ipairs(list or {}) do
-    if tostring(c.id) == tostring(s.target) then return c end
+    if tostring(c.id) == tostring(s.target) then
+      if c.you_targeting==true then return tonumber(c.bearing) and c or nil end
+      if found then ambiguous=true end
+      found=c
+    end
   end
-  return nil
+  return not ambiguous and found and tonumber(found.bearing) and found or nil
 end
 
 function ArjAuto:setupShipTriggers()
@@ -477,11 +510,12 @@ function ArjAuto:setupShipTriggers()
 end
 
 function ArjAuto:startTimer(name, interval, command, condition)
+  if not ArjUI.game or ArjUI:atAccountMenu() then return end
   self:stopTimer(name)
   interval = math.max(0.3, tonumber(interval) or 1)
   self.timers[name] = tempTimer(interval, function()
     if not ArjAuto.timers[name] then return end
-    if condition == nil or condition() then send(command, false) end
+    if condition == nil or condition() then ArjUI:sendSilent(command) end
   end, true)
   note(string.format("<cyan>[auto] %s timer on: '%s' every %gs", name, command, interval))
 end
@@ -511,6 +545,19 @@ end
 
 local function gsay(text) send("gsay " .. text, false) end
 
+local function requestSplitRoll(sp)
+  sp.pending = sp.rollCount
+  sp.caught, sp.result = 0, 0
+  send(string.format("dice %d %d", sp.rollCount, sp.sides), false)
+end
+
+-- Equal-sized buckets only: discard the incomplete bucket at the top of the
+-- base-100 sample space, then reduce to a ticket in 1..total.
+function ArjAuto:splitTicket(value)
+  local sp = self.split
+  if value < sp.limit then return value % sp.total + 1 end
+end
+
 function ArjAuto:setupSplitTriggers()
   addTrigger("^(\\w+) group-says.* 'bid'$", function()
     local sp = ArjAuto.split
@@ -523,14 +570,18 @@ function ArjAuto:setupSplitTriggers()
     note(string.format("<cyan>[split] %s bid (score %d)", name, ArjAuto:bidScore(name)))
     send("tell " .. name .. " bid received", false)
   end)
-  addTrigger("^Result for.* roll #\\d+ of a (\\d+) sided die: (\\d+)\\.$", function()
+  addTrigger("^Result for (\\w+)'s roll #(\\d+) of a (\\d+) sided die: (\\d+)\\.$", function()
     local sp = ArjAuto.split
     if sp.pending <= 0 then return end
-    sp.result = sp.result + tonumber(matches[3])
+    local roller, index, sides, result = matches[2]:lower(), tonumber(matches[3]), tonumber(matches[4]), tonumber(matches[5])
+    if roller ~= sp.roller or roller ~= myName():lower() or sides ~= sp.sides
+        or index ~= sp.caught + 1 or result < 1 or result > sides then return end
+    sp.result = sp.result * sides + result - 1
     sp.caught = sp.caught + 1
-    if sp.caught >= sp.pending then
-      -- Summing several dice raises the floor by one per extra die; normalise back to 1..N
-      sp.result = sp.result - sp.caught + 1
+    if sp.caught == sp.pending then
+      local ticket = ArjAuto:splitTicket(sp.result)
+      if not ticket then requestSplitRoll(sp); return end
+      sp.result = ticket
       sp.pending = 0
       ArjAuto:announceWinner()
     end
@@ -549,6 +600,8 @@ end
 
 function ArjAuto:splitRoll(free)
   local sp = self.split
+  if sp.pending > 0 then note("<cyan>[split] Waiting for the current roll."); return end
+  if myName() == "" then note("<red>[split] Character identity is required to roll."); return end
   sp.collecting = false
   if #sp.bids == 0 then gsay("[SPLIT] No bids received.") return end
   sp.spend = not free
@@ -562,16 +615,13 @@ function ArjAuto:splitRoll(free)
     table.insert(ranges, string.format("%s %d-%d", name, first, total))
   end
   gsay("[SPLIT] Ranges: " .. table.concat(ranges, ", "))
-  local hundreds = math.floor(total / 100)
-  if hundreds > 4 then note("<red>[split] Too many dice (max 500).") return end
-  if hundreds > 0 then
-    sp.pending = hundreds + 1
-    send("dice " .. hundreds .. " 100", false)
-    send("dice 1 " .. ((total % 100) + hundreds), false)
-  else
-    sp.pending = 1
-    send("dice 1 " .. total, false)
-  end
+  if total > 500 then note("<red>[split] Too many tickets (max 500)."); return end
+  sp.total, sp.roller = total, myName():lower()
+  sp.rollCount = total > 100 and 2 or 1
+  sp.sides = total > 100 and 100 or total
+  local capacity = sp.sides ^ sp.rollCount
+  sp.limit = math.floor(capacity / total) * total
+  requestSplitRoll(sp)
 end
 
 function ArjAuto:announceWinner()
@@ -697,7 +747,7 @@ function ArjAuto:setupRollerTriggers()
     r.score = r.score + a + b
     if la then note(la .. " " .. matches[2]) end
     if lb then note(lb .. " " .. matches[4]) end
-  end)
+  end,true)
   addTrigger("^Place your bonuses as you think will fit your playing style", function()
     if not on("roller") then return end
     local r = ArjAuto.roll
@@ -713,7 +763,7 @@ function ArjAuto:setupRollerTriggers()
       send("y", false)
     end
     r.score = 0
-  end)
+  end,true)
 end
 
 -- ============================================================
@@ -722,8 +772,7 @@ end
 
 function ArjAuto:setupLoginTriggers()
   addTrigger("(?:^Retrieving rented items from storage\\.\\.\\.$|^Reconnecting\\.$|^You break camp and get ready to move on\\.\\.\\.$)", function()
-    for _, cmd in ipairs(ArjAuto.loginCommands or {}) do send(cmd, false) end
-    ArjAuto.epic = { completed = {}, canReport = false }
+    if ArjUI.game=="sbs" then ArjUI:onLoginDetected() end
   end)
 end
 
@@ -855,7 +904,7 @@ function ArjAuto:setupAliases()
   addAlias("^lic (\\d+)$", function() send("look in " .. matches[2] .. ".corpse", false) end)
   addAlias("^dc (.+)$", function() send("drag corpse " .. matches[2], false) end)
   for k, d in pairs({ nlc = "north", slc = "south", elc = "east", wlc = "west" }) do
-    addAlias("^" .. k .. "$", function() send(d, false); send("get all corpse", false) end)
+    addAlias("^" .. k .. "$", function() ArjUI:sendSilent(d); send("get all corpse", false) end)
   end
 
   -- combat shortcuts
@@ -923,12 +972,12 @@ function ArjAuto:setupAliases()
   -- rescue list
   addAlias("^rescue add (\\w+)$", function()
     ArjAuto.rescueList[matches[2]:lower()] = true
-    ArjAuto:save()
+    if not ArjAuto:save() then return end
     note("<cyan>[auto] " .. matches[2] .. " added to the rescue list.")
   end)
   addAlias("^rescue del (\\w+)$", function()
     ArjAuto.rescueList[matches[2]:lower()] = nil
-    ArjAuto:save()
+    if not ArjAuto:save() then return end
     note("<cyan>[auto] " .. matches[2] .. " removed from the rescue list.")
   end)
   addAlias("^rescue group$", function()
@@ -936,7 +985,7 @@ function ArjAuto:setupAliases()
     for _, m in ipairs(groupMembers()) do
       if (m.name or ""):lower() ~= myName():lower() then ArjAuto.rescueList[m.name:lower()] = true; n = n + 1 end
     end
-    ArjAuto:save()
+    if not ArjAuto:save() then return end
     note("<cyan>[auto] Added " .. n .. " group members to the rescue list.")
   end)
   addAlias("^rescue list$", function()
@@ -945,7 +994,10 @@ function ArjAuto:setupAliases()
     table.sort(names)
     note("<cyan>[auto] Rescue list: <white>" .. (#names > 0 and table.concat(names, ", ") or "(empty)") .. "<cyan>  autoRescue is " .. (on("autoRescue") and "on" or "off"))
   end)
-  addAlias("^rescue clear$", function() ArjAuto.rescueList = {}; ArjAuto:save(); note("<cyan>[auto] Rescue list cleared.") end)
+  addAlias("^rescue clear$", function()
+    ArjAuto.rescueList = {}
+    if ArjAuto:save() then note("<cyan>[auto] Rescue list cleared.") end
+  end)
 
   -- group casting helpers: cast a spell on every player in the group, skipping yourself
   addAlias("^castall '?([^']+)'?$", function()
@@ -975,10 +1027,14 @@ function ArjAuto:setupAliases()
 
   -- login commands
   addAlias("^login add (.+)$", function()
-    table.insert(ArjAuto.loginCommands, matches[2]); ArjAuto:save()
+    table.insert(ArjAuto.loginCommands, matches[2])
+    if not ArjAuto:save() then return end
     note("<cyan>[auto] Will send '" .. matches[2] .. "' on login.")
   end)
-  addAlias("^login clear$", function() ArjAuto.loginCommands = {}; ArjAuto:save(); note("<cyan>[auto] Login commands cleared.") end)
+  addAlias("^login clear$", function()
+    ArjAuto.loginCommands = {}
+    if ArjAuto:save() then note("<cyan>[auto] Login commands cleared.") end
+  end)
   addAlias("^login list$", function()
     note("<cyan>[auto] Login commands: <white>" .. (#ArjAuto.loginCommands > 0 and table.concat(ArjAuto.loginCommands, "; ") or "(none)"))
   end)
@@ -1024,17 +1080,41 @@ function ArjAuto:setupAliases()
   addAlias("^lout off$", function() ArjAuto:stopTimer("lookout") end)
   addAlias("^shipf$", function() ArjAuto:startTimer("shipScan", 5, "scan") end)
   addAlias("^shipn$", function() ArjAuto:stopTimer("shipScan") end)
+  -- Bridge to entrance and back, by Rust hull class (ships/base.rs layout).
+  local dockRoutes={
+    [0]={"s","n"},{"s","n"},{"ss","nn"},{"s","n"},{"s","n"},{"ss","nn"},
+    {"ss","nn"},{"s","n"},{"ss","nn"},{"sss","nnn"},{"sdndn","susun"},{"dnndn","sussu"},
+  }
+  local function dockRoute()
+    if ArjUI.game=="sbs" then return {"ss","nn"} end
+    local ship=ArjAuto:shipState()
+    local info=ship.info or {}
+    local status=tostring(info.status or ""):gsub("&%+%a",""):gsub("&[nN]","")
+    local route=dockRoutes[tonumber(info.class)]
+    if ArjUI.game=="newduris" and not ship.departed and status=="DOCKED" and route then return route end
+    note("<cyan>[auto] Dock run needs a known, docked ship bridge.")
+  end
+  local function walkRoute(route)
+    for dir in route:gmatch(".") do ArjUI:sendSilent(dir) end
+  end
   addAlias("^qkcargo$", function()
+    local route=dockRoute()
+    if not route then return end
     local captain = ArjAuto:shipState().captain
-    for _, c in ipairs({ "s", "s", "disembark", "list cargo", "sell cargo", "buy cargo " .. (var("cargo") or "0"),
+    walkRoute(route[1])
+    for _, c in ipairs({ "disembark", "list cargo", "sell cargo", "buy cargo " .. (var("cargo") or "0"),
                           "sell contraband", "buy contraband " .. (var("contra") or "0"), "put all.coins " .. cont() }) do
       send(c, false)
     end
-    if captain then send("enter " .. captain, false); send("n", false); send("n", false); send("order undock", false)
+    if captain then
+      send("enter " .. captain, false); walkRoute(route[2]); send("order undock", false)
     else note("<cyan>[auto] Captain unknown, walk back aboard yourself.") end
   end)
   addAlias("^qkreload$", function()
-    for _, c in ipairs({ "s", "s", "disembark", "list cargo", "sell cargo", "sell contraband", "repair all", "reload all", "put all.coins " .. cont() }) do
+    local route=dockRoute()
+    if not route then return end
+    walkRoute(route[1])
+    for _, c in ipairs({ "disembark", "list cargo", "sell cargo", "sell contraband", "repair all", "reload all", "put all.coins " .. cont() }) do
       send(c, false)
     end
   end)
@@ -1045,10 +1125,14 @@ function ArjAuto:setupAliases()
   addAlias("^split free$", function() ArjAuto:splitRoll(true) end)
   addAlias("^split scores$", function() ArjAuto:splitScores() end)
   addAlias("^split set (\\w+) (\\d+)$", function()
-    ArjAuto.bidScores[matches[2]] = tonumber(matches[3]); ArjAuto:save()
+    ArjAuto.bidScores[matches[2]] = tonumber(matches[3])
+    if not ArjAuto:save() then return end
     note("<cyan>[split] " .. matches[2] .. " = " .. ArjAuto:bidScore(matches[2]))
   end)
-  addAlias("^split flush$", function() ArjAuto.bidScores = {}; ArjAuto:save(); note("<cyan>[split] Bidscores cleared.") end)
+  addAlias("^split flush$", function()
+    ArjAuto.bidScores = {}
+    if ArjAuto:save() then note("<cyan>[split] Bidscores cleared.") end
+  end)
 
   -- epic zones
   addAlias("^epic report$", function() ArjAuto:epicReport() end)
@@ -1064,7 +1148,7 @@ end
 function ArjAuto:setupKeys()
   for _, id in ipairs(self.keys) do pcall(function() killKey(id) end) end
   self.keys = {}
-  if not on("shipKeys") then return end
+  if not ArjUI.game or not on("shipKeys") then return end
   local km = mudlet and mudlet.keymodifier or {}
   local ctrl = km.Control or 67108864
   local ctrlShift = (km.Control or 67108864) + (km.Shift or 33554432)
@@ -1085,7 +1169,9 @@ function ArjAuto:setupKeys()
   for _, b in ipairs(binds) do
     local action = b[3]
     local fn = type(action) == "function" and action or function() send(action, false) end
-    local ok, id = pcall(tempKey, b[1], b[2], fn)
+    local ok, id = pcall(tempKey, b[1], b[2], function()
+      if not ArjUI:atAccountMenu() then fn() end
+    end)
     if ok and id then table.insert(self.keys, id) end
   end
 end

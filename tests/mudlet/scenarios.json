@@ -1,0 +1,59 @@
+{
+  "primary_mudlet": "5.0.1",
+  "geometry": [
+    "1280x720",
+    "1366x768",
+    "1920x1080"
+  ],
+  "scale2_geometry": "2732x1536",
+  "offline": {
+    "surface-output": "GAME OUTPUT terrain, queued directions, split Telnet replies, custom prompts and bounded recovery on both games",
+    "newduris-wire": "Rust gateway bootstrap, reports, text-owned paging and scoped room actions",
+    "game-session": "New Duris roster, same-character re-entry, timer cancellation and world-specific commands",
+    "worlds": "World detection, wiki links, saved map source control and delayed downloads",
+    "protocol": "Versioned time/session/combat/items, lossless scopes, staged/nested lists, chat links and actual link activation",
+    "protocol-wire": "Production versioned contract fixtures through real Telnet/GMCP negotiation, scopes, damage and GEAR views",
+    "ship-table": "Captain's Table visual modes, arc inspection, copy/reference actions, coalesced rendering, widget reuse and hidden/covered lifecycle",
+    "ship-bridge": "Bridge contract, keyed snapshot ordering, unseen lock, duplicate IDs, legacy fallback and authoritative departure",
+    "lowhp": "Startup, assets, identity, vitals, two-member group, routing and the ui debug report",
+    "console": "Center-only widening, GAME OUTPUT scrollbar, ordered command/script/GA-prompt echoes, joined wraps, native logging, timestamps, link click, right-click select/copy, search box with typed Enter/F3/Shift+F3, ui find and return-to-live shortcuts with a draft",
+    "copy": "Native clipboard shortcuts, context-menu Copy, and command-line copy through real mouse and key events",
+    "cast": "Spell-casting progress in the PREP slot: chant/silent/weave starts, progress countdown, completion, class aborts, expiry and session end",
+    "sound": "Sound alerts: off by default, real playSoundFile table call, low HP/moves latch and cooldown, tell/chat/banner routing, commands, persistence and corrupt settings",
+    "music": "Music player: header-band placement, empty and filled playlists, real play/pause/stop calls, sysMediaFinished filtering, 4.19.1 pause fallback, commands, persistence, real title click, narrow windows and reload",
+    "extras": "Room vnum/zone/terrain/coords tooltip, wilderness legend, opt-in chat gag in both GMCP/text orders, narrow matching, one line per message and expiry",
+    "vitals": "Full/zero health, non-mana class, zero/missing maxima, XP progress across gain, loss, reconnect and level changes, zero TNL states and header geometry",
+    "vamp-overheal": "Player, self-tank, group and target HP fill bounds during vamp overheal, group row reuse and recovery; actual numbers preserved",
+    "crowded": "Full group, scrolling, NPC/away/weakest/leader markers, rank/level/class tooltips, crowded room and removal",
+    "group-render": "Group.Status burst coalescing, row reuse, 12/13 members, hidden/covered panels, shrink/clear, scroll, click targets and session end",
+    "combat": "Target/tank, GMCP and text damage, fight reset and affects clearing",
+    "health-identity": "Player/pet/enemy HP ownership, late identity, prompt delimiters, tank replacement, assist updates and session recovery",
+    "chat": "All channel routes, long messages, incoming/outgoing tells, private window and unread tab markers",
+    "information": "Mouse-driven room, gear and spell tabs, who, quests and sorted ship contacts",
+    "maps": "Zone/wilderness, zoom, cache, delayed/malformed/HTTP errors and reload recovery",
+    "map-center": "Wilderness center across look, sight, ship, clipping, zoom and custom glyphs",
+    "map-colors": "All 16 profile ANSI colors against game output, zone/custom/road/player markers, foreground/background transitions, resets, movement/look and zoom",
+    "controls": "Numpad input, aliases, auto-stand defaults and opt-out, menu click, timer cancellation and settings",
+    "persistence": "Settings, custom commands and bid scores survive short writes and failed closes",
+    "login": "One time query per character login, renewed after connection event",
+    "time": "Bounded silent login reply, manual/HUD output visibility, incomplete replies and session cleanup",
+    "split": "Local roll correlation, persisted scores, uniform weighted tickets and rejection retry",
+    "text": "Artwork fallback, scan summary, alert banners, ANSI and long-line wrapping",
+    "lifecycle": "Hide/show state, uninstall resource cleanup, canceled timers and reinstall",
+    "connections": "Actual server ship fields, nested ship info, empty updates, door keys, combat end and logout/reconnect",
+    "server-wire": "Server serializer output and spell preparation over loopback Telnet, custom prompts and disconnect",
+    "layout": "Adjustable dashboard gestures, controls, recovery, saved layout and unchanged game data",
+    "font": "Named panel font picker, real clicks, visible and hidden views, group row scaling, failed saves, resets and reload",
+    "wrap-survey": "All 18 font sizes with timestamps on and off, retained lines, fresh prose, long links, Unicode and painted right-edge checks"
+  },
+  "negative": [
+    "assertion-error",
+    "timer-error",
+    "event-error"
+  ],
+  "faults": [
+    "wrong-profile",
+    "wrong-candidate",
+    "no-readiness"
+  ]
+}
