@@ -6,7 +6,7 @@ Guidance for AI agents working in this repo. `CLAUDE.md` and `GEMINI.md` are sym
 The `.env` file, if relevant, will contain local locations of the MUD server code and MUD website code (MUD website also has a built-in MUD client)
 
 ## What this is
-A **Mudlet client package** for the MUD *Duris*. Repository: https://github.com/LuminariMUD/duris-client (originally by Arjinius).
+A **Mudlet client package** for the MUD *Duris*. Repository: https://github.com/Community-Duris/duris-client. Upstream: https://github.com/LuminariMUD/duris-client. The package was originally created by Arjinius.
 
 ## Layout
 - `src/` — **the source of truth.**

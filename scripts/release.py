@@ -20,7 +20,7 @@ from urllib.request import Request, urlopen
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "LuminariMUD/duris-client"
+REPOSITORY = "Community-Duris/duris-client"
 PACKAGE = "duris-client.mpackage"
 SEMVER = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 

@@ -105,7 +105,7 @@ jobs:
     name: Publish unreleased version
     needs: [build, lint, runtime]
     if: >-
-      github.repository == 'LuminariMUD/duris-client' &&
+      github.repository == 'Community-Duris/duris-client' &&
       github.ref == 'refs/heads/master' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     permissions:

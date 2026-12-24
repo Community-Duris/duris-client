@@ -3,40 +3,40 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LuminariMUD/duris-client/releases/latest"><img src="https://img.shields.io/github/v/release/LuminariMUD/duris-client?style=for-the-badge&amp;color=d4a855&amp;labelColor=16140f&amp;label=release" alt="Latest release"></a>
+  <a href="https://github.com/Community-Duris/duris-client/releases/latest"><img src="https://img.shields.io/github/v/release/Community-Duris/duris-client?style=for-the-badge&amp;color=d4a855&amp;labelColor=16140f&amp;label=release" alt="Latest release"></a>
   <a href="https://www.mudlet.org/download/"><img src="https://img.shields.io/badge/Mudlet-4.19.1%2B-8c6e46?style=for-the-badge&amp;labelColor=16140f" alt="Requires Mudlet 4.19.1 or newer"></a>
   <a href="src/scripts/"><img src="https://img.shields.io/badge/code-Lua-7090c0?style=for-the-badge&amp;labelColor=16140f&amp;logo=lua&amp;logoColor=white" alt="Written in Lua"></a>
   <a href="src/scripts/ArjUI.lua"><img src="https://img.shields.io/badge/UI-Geyser-b89970?style=for-the-badge&amp;labelColor=16140f" alt="Built with Geyser"></a>
 </p>
 <p align="center">
-  <a href="#duris--arjinius-client"><img src="https://img.shields.io/badge/scope-client_UI-8c6e46?style=for-the-badge&amp;labelColor=16140f" alt="Client-side UI package"></a>
+  <a href="#new-duris--arjinius-client"><img src="https://img.shields.io/badge/scope-client_UI-8c6e46?style=for-the-badge&amp;labelColor=16140f" alt="Client-side UI package"></a>
   <a href="#install"><img src="https://img.shields.io/badge/GMCP-required-70b0c0?style=for-the-badge&amp;labelColor=16140f" alt="GMCP required"></a>
   <a href="#build-and-contribute"><img src="https://img.shields.io/badge/build-Python_3-7090c0?style=for-the-badge&amp;labelColor=16140f&amp;logo=python&amp;logoColor=white" alt="Build with Python 3"></a>
-  <a href="https://github.com/LuminariMUD/duris-client/releases/latest/download/duris-client.mpackage"><img src="https://img.shields.io/badge/download-.mpackage-d4a855?style=for-the-badge&amp;labelColor=16140f" alt="Download the Mudlet package"></a>
+  <a href="https://github.com/Community-Duris/duris-client/releases/latest/download/duris-client.mpackage"><img src="https://img.shields.io/badge/download-.mpackage-d4a855?style=for-the-badge&amp;labelColor=16140f" alt="Download the Mudlet package"></a>
 </p>
 
-# Duris · Arjinius Client
+# New Duris · Arjinius Client
 
 **The world in view. Your adventure at the center.**
 
-A custom [Mudlet](https://www.mudlet.org/) interface for [Duris](https://duris.sbs/), with a bronze-and-charcoal frame, live character information, integrated maps, and organized chat. Its three-column layout keeps the game console central while room, group, and combat details stay within reach.
+A custom [Mudlet](https://www.mudlet.org/) interface for [New Duris](https://www.newduris.com/) and [Duris](https://duris.sbs/), with a bronze-and-charcoal frame, live character information, integrated maps, and organized chat. Its three-column layout keeps the game console central while room, group, and combat details stay within reach.
 
-This **Duris** client is maintained by **[LuminariMUD](https://github.com/LuminariMUD)** in [LuminariMUD/duris-client](https://github.com/LuminariMUD/duris-client), originally created by Arjinius / Arjin.
+Community Duris publishes this build for New Duris. Arjinius / Arjin created the client and [LuminariMUD/duris-client](https://github.com/LuminariMUD/duris-client) maintains the upstream package.
 
 **[Install](#install)** · **[Features](#features)** · **[Commands](#commands)** · **[How it works](#how-it-works)** · **[Design](docs/DESIGN.md)** · **[Build and contribute](#build-and-contribute)**
 
 ## Install
 
-You need **Mudlet 4.19.1 or newer**, a Duris profile, and **GMCP enabled** in both the Mudlet profile and the game. Use a separate Mudlet profile for each game. The client recognizes `mud.duris.sbs` and `mud.newduris.com` and uses the matching HTTPS wiki for maps by default. For a proxy, a local server or another hostname, select `ui game sbs` or `ui game newduris`; the client says so when it connects to a host it does not recognize. `ui game auto` restores hostname detection. When a profile is shared, each game has its own automation and custom commands, and both stay idle until a game is known. Returning to the New Duris roster clears character actions. The SBS stat roller stays inactive on New Duris. On New Duris, open SPELLS to read the catalog and type your preparation command (such as `memorize` or `pray`) to populate INTERFACE. A damage total marked with `*` can represent partial displayed damage. `ui damage` explains its source.
+You need **Mudlet 4.19.1 or newer** and **GMCP enabled** in both the Mudlet profile and the game. For New Duris, use `mud.newduris.com` on port **4501** with TLS or port **4500** with Telnet. Use a separate Mudlet profile for each game. The client recognizes `mud.duris.sbs` and `mud.newduris.com` and uses the matching HTTPS wiki for maps by default. For a proxy, a local server or another hostname, select `ui game sbs` or `ui game newduris`; the client says so when it connects to a host it does not recognize. `ui game auto` restores hostname detection. When a profile is shared, each game has its own automation and custom commands, and both stay idle until a game is known. Returning to the New Duris roster clears character actions. The SBS stat roller stays inactive on New Duris. On New Duris, open SPELLS to read the catalog and type your preparation command (such as `memorize` or `pray`) to populate INTERFACE. A damage total marked with `*` can represent partial displayed damage. `ui damage` explains its source.
 
 If your game is reachable and its map API is blocked, click **ND / SBS** in MAP and choose the other map source. The choice is saved per profile and reloads the current zone. **Auto** follows the selected game. Room IDs and layouts can differ between the two sites.
 
-1. **[Download duris-client.mpackage](https://github.com/LuminariMUD/duris-client/releases/latest/download/duris-client.mpackage)** from the [latest release](https://github.com/LuminariMUD/duris-client/releases/latest). Each release lists its changes and a SHA-256 checksum; you do not need to build it yourself.
+1. **[Download duris-client.mpackage](https://github.com/Community-Duris/duris-client/releases/latest/download/duris-client.mpackage)** from the [latest release](https://github.com/Community-Duris/duris-client/releases/latest). Each release lists its changes and a SHA-256 checksum; you do not need to build it yourself.
 2. Open your Duris profile in Mudlet.
 3. Open **Package Manager** (`Alt+O`), choose **Install New Package**, and select the downloaded `.mpackage`. See the [Mudlet Package Manager guide](https://wiki.mudlet.org/w/Manual:Package_Manager) for details.
 4. Reconnect and enter the game so fresh character and room data can populate the interface.
 
-The package is named **Arjinius Client** inside Mudlet. For updates, download the `.mpackage` from the [latest release](https://github.com/LuminariMUD/duris-client/releases/latest), replace your installed copy through Package Manager, and reconnect. See [`CHANGELOG.md`](CHANGELOG.md) for what changed.
+The package is named **Arjinius Client** inside Mudlet. For updates, download the `.mpackage` from the [latest release](https://github.com/Community-Duris/duris-client/releases/latest), replace your installed copy through Package Manager, and reconnect. See [`CHANGELOG.md`](CHANGELOG.md) for what changed.
 
 **Extra HP and MP bars covering CHAT?** New Mudlet profiles can include a second interface called `mudlet-base-ui`. The client asks compatible versions to step aside automatically. If bars remain, type `baseui hide` in Mudlet. Keep GMCP enabled. Use `baseui show` to bring the starter dock back. Reset Layout only moves Duris panels.
 
@@ -235,4 +235,4 @@ Originally created by **[Arjinius / Arjin](https://github.com/Arjinius)**. Devel
 
 **License status:** the project has no declared license. Existing credits are preserved and no new license is introduced; see [LICENSE.md](LICENSE.md).
 
-[Duris](https://duris.sbs/) · [World map](https://duris.sbs/wiki/map) · [Mudlet](https://www.mudlet.org/)
+[New Duris](https://www.newduris.com/) · [World map](https://www.newduris.com/wiki/map) · [Mudlet](https://www.mudlet.org/)
